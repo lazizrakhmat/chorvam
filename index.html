@@ -1268,6 +1268,28 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .dnote{font-size:13px;font-weight:650;margin-top:6px;padding:7px 10px;border-radius:10px;background:var(--p-brandS)}
 .dnote.warn{background:var(--p-warnS)}
 
+/* bosh ekran: yaylov manzarasi */
+.hband.hscn{position:relative;overflow:hidden;background:var(--p-field);padding-bottom:178px;isolation:isolate}
+.hband.hscn>*:not(.hscene):not(.hshade){position:relative;z-index:2}
+.hscene{position:absolute;inset:0;z-index:0}
+.hscene>svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:100%;display:block}
+.hscene .cl{animation:pCl 22s linear infinite alternate}
+.hshade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--p-field) 0%,color-mix(in srgb,var(--p-field),transparent 6%) 30%,color-mix(in srgb,var(--p-field),transparent 30%) 48%,color-mix(in srgb,var(--p-field),transparent 88%) 66%,transparent 76%)}
+.hband.hscn .big,.hband.hscn .u,.hband.hscn [style*="font-weight:700"]{text-shadow:0 2px 14px rgba(0,0,0,.25)}
+.hband.hscn .pill{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.hband.hscn .avb{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+/* tez amallar: aniq ikonka + izoh */
+.qa.qa2w{grid-template-columns:1fr 1fr;gap:10px}
+.qa .qa2{position:relative;min-height:118px;padding:14px;border-radius:22px;background:var(--p-surf);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;text-align:left;box-shadow:0 1px 0 rgba(0,0,0,.03),0 8px 18px -16px rgba(0,0,0,.4)}
+.qa .qa2 .qi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--qc);background:color-mix(in srgb,var(--qc) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--qc) 18%,transparent)}
+.qa .qa2 .qi .ic{width:25px;height:25px;color:var(--qc);stroke:var(--qc);stroke-width:1.9}
+.qa .qa2 .qt{display:flex;flex-direction:column;gap:3px}
+.qa .qa2 .qt b{font-size:15.5px;font-weight:750;line-height:1.2;color:var(--p-ink)}
+.qa .qa2 .qt small{font-size:12.5px;font-weight:550;line-height:1.3;color:var(--p-mute)}
+.qa .qa2 .qx{position:absolute;top:14px;right:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--p-bg)}
+.qa .qa2 .qx .ic{width:15px;height:15px;color:var(--p-mute);stroke:var(--p-mute)}
+.qa .qa2:active{transform:scale(.97)}
+
 
 /* ===== ILOVA REJIMI: faqat telefon ekrani ===== */
 html,body{margin:0!important;padding:0!important;height:100%;overflow:hidden;background:#0b0e0c!important;overscroll-behavior:none;-webkit-text-size-adjust:100%}
@@ -3380,6 +3402,57 @@ V.dairy={h:d=>{const m=DT.some(x=>x[0]===d.arg)?d.arg:'foyda';S.dc=S.dc||'0611';
 FLOW.splice(2,0,['Sut fermasi',[['dairy','Foyda ko\'rsatkichlari'],['dairy:lak','Laktatsiya'],['dairy:kuy','Kuyikish'],['dairy:buz','Buzoqlar'],['dairy:sut','Sut miqdori'],['dairy:rat','Aktiv ratsion']]]);
 $('#flow').innerHTML=FLOW.map(([g,it])=>`<b>${g}</b>`+it.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('')).join('');
 $('#flow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.v.startsWith('dairy'))return;e.stopImmediatePropagation();e.preventDefault();if(!isMol())setTur('mol');if(S.role==null)S.role=8;hist=[];go('dairy','fade',{arg:b.dataset.v.split(':')[1]||'foyda'})},true);
+
+
+/* ===================== v10f: BOSH EKRAN: YAYLOV MANZARASI + ANIQ IKONKALI TUGMALAR ===================== */
+Object.assign(I,{
+ etag:'M7 3h10l2 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z M12 8m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0 M8.5 13h7 M8.5 16.5h4.5',
+ steth:'M6 3H5v6a4 4 0 0 0 8 0V3h-1 M9 13v2a5 5 0 0 0 10 0v-2 M19 11m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+ syr:'M17 3l4 4 M19 5l-9.5 9.5 M13.5 6.5l4 4 M10 10l-5.5 5.5V19h3.5L13.5 13.5 M3 21l1.6-1.6',
+ milk:'M9 2h6 M10 2v3L8 8v12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V8l-2-3V2 M8 12.5c2.7 1.3 5.3-1.3 8 0',
+ gate:'M3 21V5 M21 21V5 M3 9h18 M3 15h18 M8 9v6 M13 9v6 M18 9v6',
+ cash:'M3 6h18v12H3z M12 12m-2.6 0a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0-5.2 0 M6.5 9v.01 M17.5 15v.01'
+});
+const QT={blue:'#2f6db5',teal:'#0f8a7e',red:'#c4352b',amber:'#b86e0a',violet:'#6b4bb8',pink:'#b8407a',green:'#1f7a46',slate:'#4f5b57'};
+const QAM={scan:['etag','blue',"Birkani o'qib, kartani ochish"],count:['gate','teal','Darvoza yoki kamera orqali'],sick:['steth','red',"Belgini yozib, vetga yuborish"],sell:['tagi','amber','Sotuvga tanlash'],
+ gps:['map','teal','Geozona va joylashuv'],sensor:['collar','violet','Harorat, kavsh, kuyikish'],ration:['wheat','amber','Bugungi yem rejasi'],dairy:['milk','blue','Sut, laktatsiya, buzoqlar'],
+ hist:['doc','slate',"Emlash, dori, tortish tarixi"],vetx:['steth','red',"Qadam-baqadam ko'rik"],breed:['heart','pink',"Urug'lantirish, bo'g'ozlik"],meds:['pill','violet','Qoldiq va yaroqlilik muddati'],
+ vrep:['doc','slate','Kunlik hisobot'],lamb:['cal','pink',"Tug'ish kalendari"],headpl:['coin','green',"Har bir bosh foydasi"],tasks:['swap','slate','Berilgan va olingan ishlar'],
+ kpi:['chart','green',"Ishchilar ko'rsatkichi"],receipt:['cash','green','Bugungi cheklar'],staff:['users','slate','Ro\'yxat va oylik'],chatt:['chat','blue','Mijoz va jamoa xabarlari'],
+ exp:['doc','green','Excel yoki 1C fayl'],pnl:['chart','green','Oylik natija'],milk:['milk','blue','Zavodga sotilgan sut'],auto:['flow','violet','Qaysi ish avtomat'],pass:['doc','green','QR, kelib chiqishi, emlash']};
+const QAL={"Degelmint rejasi":['pill','violet','3–6 oyda gijjaga qarshi'],'Tortish jadvali':['scale','teal','Haftalik tortish'],'Namunaviy tortish':['scale','teal','Tanlab tortish'],
+ 'Karantin':['lock','red','Ajratilgan boshlar'],'Emlash kalendari':['syr','blue','Navbatdagi emlashlar'],'Vazifa berish':['plus','slate','Ishchiga topshiriq'],'Partiya kartasi':['clip','slate',"Partiya ma'lumoti"],
+ 'Nakladnoy surati':['camera','slate','Hujjatni suratga olish'],'Chiqim yozish':['truck','amber','Ombordan chiqim'],'Haftalik sanoq':['list','teal','Ombor qoldig\'ini sanash'],'Sarf hisoboti':['chart','green','Yem va dori sarfi'],
+ 'Noyabrni yopish':['lock','slate','Oyni yopish'],'Qarzlar':['coin','amber','Debitor va kreditor'],'Dori ombori':['pill','violet','Qoldiq va muddat'],"Kamera farqlari":['camera','teal','Sanoqdagi farqlar'],
+ "Ratsion va aralashtirgich":['wheat','amber','Aralashtirgichga yuklash']};
+function qaBtn(attrs,label,icon0){const g=(attrs.match(/data-go="([^"]+)"/)||[])[1];const m=QAL[label]||QAM[g]||[icon0,'green',''];
+ return `<button class="press qa2" style="--qc:${QT[m[1]]}" ${attrs}><span class="qi">${ic(m[0]||icon0)}</span><span class="qt"><b>${label}</b>${m[2]?`<small>${m[2]}</small>`:''}</span><span class="qx">${ic('chev')}</span></button>`}
+function qaFix(o){return o.replace(/<div class="qa"([^>]*)>([\s\S]*?)<\/div>/g,(all,a,inner)=>`<div class="qa qa2w"${a}>`+inner.replace(/<button class="press" ([^>]*)><svg class="ic[^"]*" viewBox="0 0 24 24"><path d="([^"]*)"\/><\/svg><span>([^<]*)<\/span><\/button>/g,(x,at,d,l)=>{const ik=Object.keys(I).find(k=>I[k]===d)||'check';return qaBtn(at,l,ik)})+'</div>')}
+/* yaylov manzarasi: mol yoki qo'y zotlari bilan */
+const HSP=[[34,268,.5,0,0],[120,276,.62,1,1],[214,262,.46,0,2],[300,282,.7,1,0],[262,240,.34,1,1],[78,238,.3,0,2]];
+function homeScene(mol){const brs=mol?['Simmental','Gereford','Golshtin']:['Hisor','Arashan','Edilboy'];
+ const an=HSP.map(([x,y,s,f,b],i)=>`<g class="pan" style="--d:${(i*.53).toFixed(2)}s"><ellipse cx="${x}" cy="${y-2}" rx="${46*s}" ry="${6*s}" fill="rgba(20,50,15,.22)"/><g transform="translate(${f?x+60*s:x-60*s} ${y-88*s}) scale(${f?-s:s} ${s})">${anSvg(brs[b])}</g></g>`).join('');
+ return `<div class="hscene" aria-hidden="true"><svg viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice">
+ <defs><linearGradient id="hsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7db8de"/><stop offset=".62" stop-color="#cfe6ef"/><stop offset="1" stop-color="#f6e7c4"/></linearGradient>
+ <linearGradient id="hmd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86c454"/><stop offset="1" stop-color="#4a9a36"/></linearGradient>
+ <linearGradient id="hmt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f97ad"/><stop offset="1" stop-color="#a9bccb"/></linearGradient>
+ <radialGradient id="hsun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6d8"/><stop offset=".4" stop-color="#ffe7a6" stop-opacity=".8"/><stop offset="1" stop-color="#ffe7a6" stop-opacity="0"/></radialGradient></defs>
+ <rect width="390" height="300" fill="url(#hsk)"/><circle cx="318" cy="150" r="58" fill="url(#hsun)"/>
+ <g class="cl"><ellipse cx="70" cy="112" rx="28" ry="7" fill="#fff" opacity=".7"/><ellipse cx="92" cy="107" rx="16" ry="7" fill="#fff" opacity=".7"/><ellipse cx="250" cy="98" rx="30" ry="6" fill="#fff" opacity=".55"/></g>
+ <path d="M-10 196L30 150l28 22 44-58 40 46 34-30 42 40 46-62 50 54 36-26 50 44v60H-10z" fill="url(#hmt)"/>
+ <path d="M30 150l-9 11 7-2 5 5 6-6zM102 114l-15 18 9-3 7 8 6-8 9 3zM218 110l-15 19 9-3 7 7 6-8 8 3zM314 150l-10 11 7-2 5 4 6-5z" fill="#fbfdff"/>
+ <path d="M-10 206C50 182 110 196 170 190s120-22 230 6v30H-10z" fill="#5d9c45"/>
+ <g fill="#2f6a2a">${[[14,204,1],[28,202,.8],[354,198,1.1],[370,202,.9],[150,196,.7]].map(([x,y,s])=>`<path d="M${x} ${y}l${9*s} ${-28*s} ${9*s} ${28*s}z"/>`).join('')}</g>
+ <g transform="translate(262 176)"><path d="M0 8h30v16H0z" fill="#d7b38a"/><path d="M-4 9l19-12 19 12z" fill="#8b4a2b"/><path d="M12 14h6v10h-6z" fill="#6b3a1f"/><path d="M3 12h5v4H3zM22 12h5v4h-5z" fill="#f6e7b8"/></g>
+ <path d="M-10 214C70 196 150 206 230 202s110 4 170 14v90H-10z" fill="url(#hmd)"/>
+ <g stroke="#a88b62" stroke-width="2.2" stroke-linecap="round" opacity=".85"><path d="M190 222c50-4 110-4 210 2"/><path d="M190 231c50-4 110-4 210 2"/>${[198,230,262,294,326,358,388].map(x=>`<path d="M${x} ${219}v18"/>`).join('')}</g>
+ <g fill="#fff" opacity=".9">${Array.from({length:26},(_,i)=>`<circle cx="${(i*61)%384+3}" cy="${244+((i*29)%52)}" r="1.4"/>`).join('')}</g><g fill="#f3c843">${Array.from({length:14},(_,i)=>`<circle cx="${(i*83+20)%384}" cy="${240+((i*37)%56)}" r="1.6"/>`).join('')}</g>
+ ${an}</svg></div><div class="hshade"></div>`}
+function heroFix(o){return o.replace(/<div class="hband st([^"]*)"(?: style="[^"]*")?>/,(m,c)=>`<div class="hband st hscn">${homeScene(isMol())}`)}
+{const hc0=homeContent;homeContent=function(){return qaFix(heroFix(hc0.apply(this,arguments)))}}
+{const rh0=roleHome;roleHome=function(r){return qaFix(heroFix(rh0.apply(this,arguments)))}}
+/* pastki panel: skaner tugmasi birka ikonkasi + yozuv */
+{const tb0=tabs;tabs=function(a){return tb0(a).replace(/<span class="fab"><svg class="ic[^"]*" viewBox="0 0 24 24"><path d="([^"]*)"\/><\/svg><\/span>/,(m,d)=>`<span class="fab">${ic(d===I.scan?'etag':(Object.keys(I).find(k=>I[k]===d)||'plus'))}</span>`)}}
 
 /* scale */
 const pw=$('#pw');function fit(){const w=pw.clientWidth,h=innerHeight-24;const s=Math.min(1,w/414,Math.max(.62,h/868));S.s=s;document.documentElement.style.setProperty('--s',s)}
