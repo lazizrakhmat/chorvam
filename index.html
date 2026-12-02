@@ -1390,6 +1390,9 @@ section.appsec .flow,section.appsec aside.panel,section.appsec .wrap>*:not(.pw){
 #gcw .cw.sel text,#gcw .cw.out text{display:block}
 /* K4 hero ustidagi yorliqlar manzara ustida o'qilsin */
 .hband.hscn .pill{background:rgba(8,20,14,.42)!important}
+
+/* v12.1 birkalash */
+.shint{font-size:13px;font-weight:600;color:color-mix(in srgb,var(--p-ink) 70%,var(--p-bg));margin:12px 4px 6px}
 /* ===== v11 ilova tuzatishlari ===== */
 html,body{background:var(--app-bg,#fbfaf6)!important}
 .homebar,.sb{display:none!important}
@@ -3283,7 +3286,7 @@ const TGS=()=>{const mol=isMol(),tx=mol?34:27,ang=mol?89:78,ear=mol?[190,111]:[1
 V.scan={h:()=>`<div class="top"><button class="ibtn" data-back aria-label="Yopish">${ic('x')}</button><div style="flex:1"><div style="font-weight:750;font-size:20px">Birkalash va skaner</div><div class="s" id="rdr">Agrident AWR300 · ulanmoqda</div></div><span class="chip" id="bat">${ic('scan')}<span class="num">82%</span></span></div>
  ${TGS()}
  <div class="tagno num" id="tno"></div><div class="stx" id="stx">Ishchi ${isMol()?'molga':"qo'yga"} yaqinlashmoqda…</div>
- <div style="flex:1"></div><div class="dock" id="sdock"><button class="cta" id="s1" disabled><span>Birka qo'yish va o'qish</span></button><div style="display:flex;gap:8px;margin-top:8px"><button class="cta ghost" id="s2" style="height:52px;font-size:15px" disabled><span>Noma'lum birka</span></button><button class="cta ghost" id="s3" style="height:52px;font-size:15px" disabled><span>Karantindagi</span></button></div></div>`,
+ <div style="flex:1"></div><div class="dock" id="sdock"><!-- v12.1 --><button class="cta" id="s1" disabled><span>Skaner ulanmoqda…</span></button><div class="shint" id="shint">Boshqa natijani sinab ko'rish (demo):</div><div id="srow" style="display:flex;gap:8px"><button class="cta ghost" id="s2" style="height:52px;font-size:15px" disabled><span>Notanish birka</span></button><button class="cta ghost" id="s3" style="height:52px;font-size:15px" disabled><span>Karantindagi</span></button></div></div>`,
  i(el){const rd=$('#rd',el),core=$('#core',el),stx=$('#stx',el),tno=$('#tno',el),btns=$$('#sdock button',el),mol=isMol(),id=(FLOCK[0]||{id:'0372'}).id;
   const st=c=>{rd.className=`tgs ${mol?'mol':'qoy'} ${c}`};
   st('walk');
@@ -3293,10 +3296,20 @@ V.scan={h:()=>`<div class="top"><button class="ibtn" data-back aria-label="Yopis
   const apply=(res,cb)=>{btns.forEach(b=>b.disabled=true);st('ready reach');stx.textContent="Birka quloqqa qo'yilmoqda…";
    later(()=>{st('ready reach snap');snd('tap');hap('med')},RM()?20:520);
    later(()=>{st(`ready reach snap read ${res}`);snd(res==='ok'?'scan':res==='unk'?'unknown':'error');hap(res==='blk'?'heavy':'light');cb()},RM()?40:1050)};
-  $('#s1',el).onclick=()=>apply('ok',()=>{core.innerHTML=ic('check');stx.textContent=`Birka o'qildi · ${mol?"Og'il 1 · Gereford":"Qo'ra 3 · Hisor"}`;
-   type(`860 000 412 ${id}`,()=>later(()=>go('animal',RM()?'fade':'zoom',{from:'scan'}),700))});
-  $('#s2',el).onclick=()=>apply('unk',()=>{core.innerHTML='<b>?</b>';type('860 000 415 9921');stx.innerHTML=`Bu birka bazada yo'q.<br><b style="color:var(--p-warn)">Yangi bosh qo'shish</b> yoki tekshiruvga yuborish`;later(ready,2800)});
-  $('#s3',el).onclick=()=>apply('blk',()=>{core.innerHTML=ic('lock');type('860 000 412 0491');stx.innerHTML=`<b style="color:var(--p-bad)">Karantin · ${mol?"Og'il 2":"Qo'ra 2"}</b><br>6-dekabrgacha sotish va ko'chirish mumkin emas`;later(ready,2800)})}};
+  const s1=$('#s1',el),s2=$('#s2',el),s3=$('#s3',el),hint=$('#shint',el);
+  const lab=(b,t)=>{b.querySelector('span').textContent=t};
+  const sh=(b,t,f)=>{b.style.visibility=hint.style.visibility='';if(!t){b.style.display='none';return}b.style.display='';lab(b,t);b.onclick=f;b.disabled=false};
+  const card=()=>go('animal',RM()?'fade':'zoom',{from:'scan'});
+  const busy=()=>{lab(s1,"Birka o'qilmoqda…");hint.style.visibility=s2.style.visibility=s3.style.visibility='hidden'};
+  const base=()=>{ready();hint.hidden=false;hint.textContent="Boshqa natijani sinab ko'rish (demo):";sh(s1,"Birka taqish va o'qish",doOk);sh(s2,'Notanish birka',doUnk);sh(s3,'Karantindagi',doBlk)};
+  const next=t=>{hint.hidden=false;hint.textContent=t};
+  const doOk=()=>{apply('ok',()=>{core.innerHTML=ic('check');stx.textContent=`Birka o'qildi · ${mol?"Og'il 1 · Gereford":"Qo'ra 3 · Hisor"}`;
+   type(`860 000 412 ${id}`,()=>{sh(s1,'Kartani ochish',card);next('Yoki:');sh(s2,'Keyingi birka',base);sh(s3,null)})});busy()};
+  const doUnk=()=>{apply('unk',()=>{core.innerHTML='<b>?</b>';type('860 000 415 9921');stx.innerHTML=`Bu birka bazada yo'q.`;
+   sh(s1,"Yangi bosh sifatida qo'shish",()=>{snd('success');hap('success');toast("Yangi bosh qo'shildi · birka 9921");base()});next('Yoki:');sh(s2,'Vetga tekshiruvga',()=>{toast("Vetga tekshiruvga yuborildi");base()});sh(s3,'Bekor qilish',base)});busy()};
+  const doBlk=()=>{apply('blk',()=>{core.innerHTML=ic('lock');type('860 000 412 0491');stx.innerHTML=`<b style="color:var(--p-bad)">Karantin · ${mol?"Og'il 2":"Qo'ra 2"}</b><br>6-dekabrgacha sotish va ko'chirish mumkin emas`;
+   sh(s1,'Kartani ochish',card);next('Yoki:');sh(s2,'Keyingi birka',base);sh(s3,null)});busy()};
+  later(base,RM()?60:1520)}};
 
 
 /* ===================== v10c: OG'IL/QO'RA ICHI: YAYLOV MANZARASI, ZOT BO'YICHA OG'ILLAR ===================== */
@@ -3701,7 +3714,7 @@ function fixLayout(el,n){
   const cs=getComputedStyle(e,'::after');if(cs.content&&cs.content!=='none'&&cs.content!=='normal')return;e.classList.add('hit44');if(getComputedStyle(e).position==='static')e.style.position='relative'});
  el.querySelectorAll('*').forEach(e=>{if(e.closest('svg'))return;let own=false;for(const c of e.childNodes)if(c.nodeType===3&&c.nodeValue.trim()){own=true;break}if(!own)return;if(parseFloat(getComputedStyle(e).fontSize)<12)e.style.fontSize='12px'});
  el.querySelectorAll('svg').forEach(s=>{if(s.closest('button,[aria-hidden=true]')||s.getAttribute('role')||s.getAttribute('aria-hidden'))return;const r=s.getBoundingClientRect();if(r.width<60)return;const c=s.closest('.card,.kpi,.hband,.pad');const h=c&&c.querySelector('b,.h3,.t');s.setAttribute('role','img');s.setAttribute('aria-label',(h?h.textContent.trim().slice(0,60)+': ':'')+'grafik')});
- el.querySelectorAll('.cta').forEach(b=>{if(b.disabled&&!b.previousElementSibling?.classList.contains('why')){const d=document.createElement('div');d.className='why';d.textContent=WHY[n]||"Avval kerakli maydonlarni to'ldiring";b.before(d)}});
+ if(WHY[n]){const b=[...el.querySelectorAll('.cta')].find(x=>x.disabled&&x.parentElement.children.length<3);if(b&&!b.previousElementSibling?.classList.contains('why')){const d=document.createElement('div');d.className='why';d.textContent=WHY[n];b.before(d)}}
  if(n==='gps')setTimeout(()=>{const bx=[];el.querySelectorAll('svg text').forEach(t=>{if(!/^\d{4}$/.test(t.textContent.trim()))return;const r=t.getBoundingClientRect();if(bx.some(q=>r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top))t.style.visibility='hidden';else bx.push(r)})},700);
  if(n==='home')later(()=>{el.classList.add('calm')},20000);
  fixText(el)}
