@@ -2,7 +2,7 @@
 /* ===== v12: audit tuzatishlari (2026-12-02). Manba: chorvam repo tools/fix.js ===== */
 {
 const APP=document.documentElement.dataset.app==='1';
-const MOLONLY=new Set(['gps','sensor','breed','ration','milk','dairy','headpl']);
+const MOLONLY=new Set(['sensor','breed','ration','milk','dairy','headpl']);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.__esc=esc;
 window.__chv={S,setTur,setMode,get cur(){return cur},get n(){return curN}};

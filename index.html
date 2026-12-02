@@ -1393,6 +1393,19 @@ section.appsec .flow,section.appsec aside.panel,section.appsec .wrap>*:not(.pw){
 
 /* v12.1 birkalash */
 .shint{font-size:13px;font-weight:600;color:color-mix(in srgb,var(--p-ink) 70%,var(--p-bg));margin:12px 4px 6px}
+
+/* v12.2 xarita belgilari */
+#gcw .cw .bd{stroke-width:1.3;stroke:var(--p-ink)}
+#gcw .cw .hit{fill:transparent}
+#gcw .cw.sick .bd{fill:#f5c04a}
+#gcw .cw.out .bd{fill:#e5484d;stroke:#7a1518}
+#gcw .cw.sel .bd{stroke:var(--p-brand);stroke-width:2.6}
+#gcw .cw .sk{display:none}#gcw .cw.sick .sk{display:block}
+#gcw .cw .sk circle{fill:#d97706;stroke:#fff;stroke-width:1.2}#gcw .cw .sk path{stroke:#fff;stroke-width:1.6;stroke-linecap:round}
+#gcw .cw.sick text{display:block}
+.glg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 4px 4px;font-size:13px;font-weight:600;color:var(--p-mute)}
+.glg span{display:inline-flex;align-items:center;gap:6px}.glg i{width:12px;height:12px;border-radius:6px;border:1.5px solid var(--p-ink)}
+.glg .g1{background:var(--p-bg)}.glg .g2{background:#f5c04a}.glg .g3{background:#e5484d;border-color:#7a1518}
 /* ===== v11 ilova tuzatishlari ===== */
 html,body{background:var(--app-bg,#fbfaf6)!important}
 .homebar,.sb{display:none!important}
@@ -2880,6 +2893,7 @@ V.gps={h:()=>`<div class="body">${hdr('Yaylov xaritasi',"Yaylov A · 48 bosh bo'
   <g transform="translate(40 296)"><rect x="-14" y="-12" width="28" height="22" rx="4" fill="var(--p-surf)" stroke="var(--p-mute)" stroke-width="1.5"/><path d="M-16 -12 L0 -24 L16 -12" fill="none" stroke="var(--p-mute)" stroke-width="2"/><text x="20" y="4" font-size="10.5" font-weight="700" fill="var(--p-mute)" font-family="Onest">Ferma</text></g>
   <g id="gtr"></g><g id="gpath"></g><g id="gcw"></g>
  </svg><span class="glive"><i></i>Jonli · 30 s</span><span class="gscale">100 m</span></div>
+ <div class="glg"><span><i class="g1"></i>${isMol()?'Mol':"Qo'y"}, sog'</span><span><i class="g2"></i>Kasal</span><span><i class="g3"></i>Geozonadan tashqarida</span></div>
  <div id="gal"></div><div id="gtip"></div>
  ${BK.kpi({it:[["Bo'yinbog'",'48 / 48','hammasi onlayn','ok'],['Geozonada','47','1 tashqarida','bad'],['Batareya past','2','5 kun ichida','warn'],['Bugungi masofa','4.6 km',"o'rtacha / bosh",'']]})}
  <div class="h3">Zonalar</div>${BK.rows({it:[['i:map','Yaylov A','32 ga · 48 bosh · 06:00–18:00','','ok','Faol'],['i:map','Yaylov B (dam olishda)','28 ga · 21-dekabrgacha','','','Yopiq'],['i:fence',"Ferma atrofi · kechki zona",'18:00 dan keyin',''],['i:alert','Xavfli joy: yo\'l bo\'yi','Yaqinlashsa ogohlantirish','','warn','Taqiq']]})}
@@ -2887,17 +2901,19 @@ V.gps={h:()=>`<div class="body">${hdr('Yaylov xaritasi',"Yaylov A · 48 bosh bo'
  i(el){const g=$('#gcw',el),tr=$('#gtr',el),gp=$('#gpath',el);let mode='live',sel=null,fired=false,back=false;
   const C=HERD.map((id,i)=>{let x,y;do{x=90+rnd()*220;y=70+rnd()*200}while(!pip(x,y));return{id,x,y,vx:0,vy:0,a:id==='0611'?3.2:.4+rnd()*1.2}});
   const esc=C.find(c=>c.id==='0618');esc.x=290;esc.y=200;
-  g.innerHTML=C.map(c=>`<g class="cw" data-id="${c.id}"><circle class="pr" r="7"/><circle class="bd" r="7"/><text y="-11" text-anchor="middle">${c.id}</text></g>`).join('');
+  /* v12.2 */const mol=isMol(),SICK=new Set(['0629','0645']);C.forEach(c=>{c.dir=1;c.sc=1;c.sick=SICK.has(c.id)});
+  const fig=mol?'<rect class="bd" x="-9" y="-5" width="16" height="9" rx="4"/><path d="M-6 3.5v4.5M-2.5 3.5v4.5M2.5 3.5v4.5M5.5 3.5v4.5" stroke="#2a2420" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="-2" cy="-1.5" rx="2.6" ry="2" fill="#3a2a22"/><ellipse cx="3.5" cy="1.5" rx="1.6" ry="1.3" fill="#3a2a22"/><path class="bd" d="M6 -6h5a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5h-3z"/><path d="M8 -6l-1-2.5M11.5 -6l1-2.5" stroke="#2a2420" stroke-width="1.3" stroke-linecap="round"/><path d="M-9 -2q-3 2-2 6" fill="none" stroke="#2a2420" stroke-width="1.3" stroke-linecap="round"/>':'<path d="M-5 4.5v3.5M-1.5 4.5v3.5M2.5 4.5v3.5M5.5 4.5v3.5" stroke="#2a2420" stroke-width="1.8" stroke-linecap="round"/><path class="bd" d="M-8 2.5a3 3 0 0 1 0-5.5a3.5 3.5 0 0 1 5.5-3a3.5 3.5 0 0 1 6 .3a3 3 0 0 1 3.5 3.7a3 3 0 0 1-2 5.2h-10.5a3 3 0 0 1-2.5-.7z"/><ellipse cx="10" cy="-1" rx="3.4" ry="2.6" fill="#2a2420"/><path d="M8.5 -3.2l-1.5-1.8" stroke="#2a2420" stroke-width="1.6" stroke-linecap="round"/>';
+  g.innerHTML=C.map(c=>`<g class="cw${c.sick?' sick':''}" data-id="${c.id}"><circle class="hit" r="15"/><circle class="pr" r="12"/><g class="ic2">${fig}</g><g class="sk"><circle cx="0" cy="-12" r="4.6"/><path d="M0 -14.6v5.2M-2.6 -12h5.2"/></g><text y="-19" text-anchor="middle">${c.id}</text></g>`).join('');
   const nodes=new Map($$('.cw',g).map(n=>[n.dataset.id,n]));
-  const place=()=>C.forEach(c=>{const n=nodes.get(c.id);n.setAttribute('transform',`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`);n.classList.toggle('out',!pip(c.x,c.y));n.classList.toggle('sel',sel===c.id)});
-  const tip=id=>{sel=id;const c=C.find(x=>x.id===id),out=!pip(c.x,c.y);$('#gtip',el).innerHTML=`<div class="gtip"><span class="ga" style="${ph('s')}"></span><span style="flex:1;min-width:0"><b class="num">UZ ··· ${id}</b><small>Simmental · ${id==='0611'?'kuyikishda':'sigir'} · batareya ${id==='0651'?12:70+(+id%27)}% · 30 s oldin</small></span>${out?chipH('bad','Tashqarida'):chipH('ok','Ichkarida')}</div><div class="row" style="gap:8px;margin:-2px 0 12px"><button class="mbtn gh" style="flex:1" data-go="sensor" data-arg="${id}">${ic('wave')}Signallar</button><button class="mbtn gh" style="flex:1" id="gtrk">${ic('map')}24 soat izi</button></div>`;
+  const place=()=>C.forEach(c=>{const n=nodes.get(c.id);if(c.vx>.35)c.dir=1;else if(c.vx<-.35)c.dir=-1;n.setAttribute('transform',`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)})`);n.querySelector('.ic2').setAttribute('transform',`scale(${c.dir*c.sc} ${c.sc})`);n.classList.toggle('out',!pip(c.x,c.y));n.classList.toggle('sel',sel===c.id)});
+  const tip=id=>{sel=id;const c=C.find(x=>x.id===id),out=!pip(c.x,c.y);$('#gtip',el).innerHTML=`<div class="gtip"><span class="ga" style="${ph('s')}"></span><span style="flex:1;min-width:0"><b class="num">UZ ··· ${id}</b><small>${mol?'Simmental':'Hisor'} · ${id==='0611'?'kuyikishda':c.sick?"kasal, vet ko'rigida":mol?'sigir':'sovliq'} · batareya ${id==='0651'?12:70+(+id%27)}% · 30 s oldin</small></span>${out?chipH('bad','Tashqarida'):c.sick?chipH('warn','Kasal'):chipH('ok','Ichkarida')}</div><div class="row" style="gap:8px;margin:-2px 0 12px"><button class="mbtn gh" style="flex:1" data-go="sensor" data-arg="${id}">${ic('wave')}Signallar</button><button class="mbtn gh" style="flex:1" id="gtrk">${ic('map')}24 soat izi</button></div>`;
    $('#gtrk',el).onclick=()=>{snd('tap');showTrk(id)};place();snd('tap');hap('sel')};
   g.addEventListener('click',e=>{const n=e.target.closest('.cw');if(n)tip(n.dataset.id)});
   const step=()=>{if(mode!=='live')return;C.forEach(c=>{if(c===esc&&!fired){c.x+=1.35;c.y+=.9;return}
     if(c===esc&&back){const dx=250-c.x,dy=190-c.y;c.x+=dx*.06;c.y+=dy*.06;return}
     c.vx=c.vx*.82+(rnd()-.5)*.9*c.a;c.vy=c.vy*.82+(rnd()-.5)*.9*c.a;const nx=c.x+c.vx,ny=c.y+c.vy;if(pip(nx,ny)){c.x=nx;c.y=ny}else{c.vx*=-1;c.vy*=-1}});
    if(!fired&&!pip(esc.x,esc.y)&&esc.x>318){fired=true;snd('error');hap('heavy');push('map','0618 geozonadan chiqdi','Yaylov A · 40 m tashqarida · 14:32');
-    $('#gal',el).innerHTML=`<div class="galert"><div class="row">${chipH('bad','Geozona')}<b>0618 chegaradan chiqdi</b></div><p>Simmental tana · 40 m tashqarida, yo'l tomonga ketmoqda. Bo'yinbog' ovozli signal berdi.</p><div class="row" style="gap:8px"><button class="mbtn" style="flex:1" id="gtask">${ic('swap')}Cho'ponga vazifa</button><button class="mbtn gh" style="flex:1" id="gway">${ic('map')}Yo'lni ko'rsat</button></div></div>`;
+    $('#gal',el).innerHTML=`<div class="galert"><div class="row">${chipH('bad','Geozona')}<b>0618 chegaradan chiqdi</b></div><p>${mol?'Simmental tana':'Hisor sovliq'} · 40 m tashqarida, yo'l tomonga ketmoqda. Bo'yinbog' ovozli signal berdi.</p><div class="row" style="gap:8px"><button class="mbtn" style="flex:1" id="gtask">${ic('swap')}Cho'ponga vazifa</button><button class="mbtn gh" style="flex:1" id="gway">${ic('map')}Yo'lni ko'rsat</button></div></div>`;
     $('#gtask',el).onclick=function(){this.innerHTML=ic('check')+'Akmalga ketdi';this.disabled=true;snd('success');hap('success');later(()=>push('shep','Akmalga vazifa ketdi',"0618 ni Yaylov A ga qaytarish"),400)};
     $('#gway',el).onclick=()=>{snd('tap');gp.innerHTML=`<path d="M40 296 C120 280 250 250 ${esc.x.toFixed(0)} ${esc.y.toFixed(0)}" fill="none" stroke="var(--p-acc)" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>`};
     later(()=>{back=true;later(()=>{$('#gal',el).innerHTML=`<div class="galert ok"><div class="row">${chipH('ok','Qaytdi')}<b>0618 zonaga qaytdi · 14:34</b></div><p>Ovozli signaldan keyin 2 daqiqada qaytdi. Hodisa jurnalga yozildi, cho'ponga borish shart emas.</p></div>`;gp.innerHTML='';snd('success');hap('success')},2600)},4200)}
@@ -2908,9 +2924,9 @@ V.gps={h:()=>`<div class="body">${hdr('Yaylov xaritasi',"Yaylov A · 48 bosh bo'
     return `<path d="M${pts.map(p=>p.map(v=>v.toFixed(0)).join(' ')).join('L')}" fill="none" stroke="${['var(--p-brand)','var(--p-acc)','#4aa3df','#8a5cf6','#d6409f','var(--p-warn)'][j%6]}" stroke-width="2" stroke-linejoin="round" opacity=".75" pathLength="1" class="tl"/>`}).join('');
    if(!RM())$$('.tl',tr).forEach(p=>{p.style.strokeDasharray=1;p.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:1600,easing:'ease-out',fill:'both'})})};
   $$('#gsg button',el).forEach((b,i)=>b.onclick=()=>{$$('#gsg button',el).forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#gsg i',el).style.transform=`translateX(${i*100}%)`;snd('tap');hap('sel');mode=b.dataset.m;tr.innerHTML='';
-   $$('.cw .bd',g).forEach(n=>{n.removeAttribute('r');n.setAttribute('r',7)});
+   C.forEach(c=>c.sc=1);
    if(mode==='trk')showTrk();
-   if(mode==='act')C.forEach(c=>{const n=$('.bd',nodes.get(c.id));n.setAttribute('r',(4+c.a*3.2).toFixed(1));tr.innerHTML+=c.id==='0611'?`<text x="${c.x+14}" y="${c.y+4}" font-size="11" font-weight="800" fill="var(--p-acc)" font-family="Onest">kuyikish?</text>`:''})})}};
+   if(mode==='act')C.forEach(c=>{c.sc=+(.6+c.a*.35).toFixed(2);tr.innerHTML+=c.id==='0611'?`<text x="${c.x+14}" y="${c.y+4}" font-size="11" font-weight="800" fill="var(--p-acc)" font-family="Onest">kuyikish?</text>`:''})})}};
 
 /* ===== 2. BO'YINBOG' VA BOLUS SIGNALLARI ===== */
 const SIG=[
@@ -3655,7 +3671,7 @@ document.documentElement.dataset.app='1';
 /* ===== v12: audit tuzatishlari (2026-12-02). Manba: chorvam repo tools/fix.js ===== */
 {
 const APP=document.documentElement.dataset.app==='1';
-const MOLONLY=new Set(['gps','sensor','breed','ration','milk','dairy','headpl']);
+const MOLONLY=new Set(['sensor','breed','ration','milk','dairy','headpl']);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.__esc=esc;
 window.__chv={S,setTur,setMode,get cur(){return cur},get n(){return curN}};
