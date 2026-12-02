@@ -1290,6 +1290,30 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .qa .qa2 .qx .ic{width:15px;height:15px;color:var(--p-mute);stroke:var(--p-mute)}
 .qa .qa2:active{transform:scale(.97)}
 
+/* har bir so'm hisobda */
+.lkc{display:block;width:100%;text-align:left;padding:16px;border-radius:22px;margin-bottom:14px;background:linear-gradient(160deg,#fff5ee,#fbe9e4);box-shadow:inset 0 0 0 1px rgba(196,53,43,.14)}
+.lkc .lkh{display:inline-flex;align-items:center;gap:7px;font-weight:750;font-size:14px;color:#a3302a}.lkc .lkh .ic{width:17px;height:17px;stroke:#a3302a}
+.lkc .qx{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.7)}.lkc .qx .ic{width:15px;height:15px}
+.lkv{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 10px}.lkv b{font-size:30px;font-weight:800;letter-spacing:-.02em;color:#1d2420}.lkv span{font-size:13px;color:#7a4b45;font-weight:600}
+.lkbar{display:flex;gap:2px;height:10px;border-radius:6px;overflow:hidden}.lkbar i{display:block;height:100%}
+.lkl{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:12.5px;font-weight:600;color:#5b4a46}.lkl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.lks{display:flex;align-items:center;gap:6px;margin-top:10px;padding:8px 10px;border-radius:12px;background:rgba(31,122,70,.1);color:#1f7a46;font-size:13px;font-weight:650}.lks .ic{width:16px;height:16px;stroke:#1f7a46}
+.sgl{display:flex;flex-direction:column;gap:5px}.sgl span{font-size:13px;font-weight:650;padding-left:12px;position:relative}.sgl span:before{content:'';position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:var(--p-warn)}.sgl span.bad:before{background:var(--p-bad)}
+.lhero{background:linear-gradient(160deg,#fff5ee,#fbe9e4)!important}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border-radius:18px;background:var(--p-surf);margin-bottom:8px}
+.lrow .qi,.sgr .qi{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--qc) 13%,transparent)}.lrow .qi .ic,.sgr .qi .ic{width:22px;height:22px;stroke:var(--qc);color:var(--qc)}
+.lrow .lt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.lrow .lt b{font-size:14.5px}.lrow .lt small{font-size:12.5px;color:var(--p-mute)}
+.lrow .lt em{font-style:normal;font-size:12px;font-weight:650;color:#1f7a46;display:flex;align-items:center;gap:4px}.lrow .lt em .ic{width:13px;height:13px;stroke:#1f7a46;flex:none}
+.lrow .lr{text-align:right;display:flex;flex-direction:column}.lrow .lr b{font-size:16px;color:#b3302a}.lrow .lr small{font-size:11px;color:var(--p-mute)}
+.lred{color:#b3302a}.lgrn{color:#1f7a46}.lamb2{color:#b86e0a}
+.sgr{padding:12px;border-radius:18px;background:var(--p-surf);margin-bottom:8px;box-shadow:inset 3px 0 0 var(--p-warn);transition:opacity .3s}
+.sgr.bad{box-shadow:inset 3px 0 0 var(--p-bad)}.sgr b{font-size:14.5px}.sgr small{display:block;font-size:12.5px;color:var(--p-mute)}
+.sga{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12.5px}
+.sgb{height:32px;padding:0 12px;border-radius:999px;background:var(--p-bg);font-weight:700;font-size:12.5px}
+.sgr.done{opacity:.5}.sgr.done .sgb{background:color-mix(in srgb,#1f7a46 15%,transparent);color:#1f7a46}
+.ombt td,.ombt th{padding:8px 4px}
+.wif{margin:12px 0}.wif span{font-size:14px}.wif input{width:100%;accent-color:var(--p-brand);margin-top:6px}
+
 
 /* ===== ILOVA REJIMI: faqat telefon ekrani ===== */
 html,body{margin:0!important;padding:0!important;height:100%;overflow:hidden;background:#0b0e0c!important;overscroll-behavior:none;-webkit-text-size-adjust:100%}
@@ -3453,6 +3477,98 @@ function heroFix(o){return o.replace(/<div class="hband st([^"]*)"(?: style="[^"
 {const rh0=roleHome;roleHome=function(r){return qaFix(heroFix(rh0.apply(this,arguments)))}}
 /* pastki panel: skaner tugmasi birka ikonkasi + yozuv */
 {const tb0=tabs;tabs=function(a){return tb0(a).replace(/<span class="fab"><svg class="ic[^"]*" viewBox="0 0 24 24"><path d="([^"]*)"\/><\/svg><\/span>/,(m,d)=>`<span class="fab">${ic(d===I.scan?'etag':(Object.keys(I).find(k=>I[k]===d)||'plus'))}</span>`)}}
+
+
+/* ===================== v10g: HAR BIR SO'M HISOBDA (direktor + buxgalter) ===================== */
+const LEAK=()=>{const m=isMol();return [
+ ['vet','red',m?"O'lim (nobud)":"O'lim (nobud)",m?'2 bosh · pnevmoniya':'12 bosh · 0.3%',m?17.0:19.2,'Vet ko\'rigi kechikkan: 1 tasida 2 kun','vetx'],
+ ['gate','red',"Yo'qolgan bosh",m?"1 bosh · Og'il 4 sanoq farqi":"2 bosh · Qo'ra 4 sanoq farqi",m?8.5:3.2,'RFID bilan kim yo\'qligi topildi','count'],
+ [m?'flame':'heart','amber',m?"Kechikkan kuyikish":"Qo'zi o'limi",m?"18 sigir · 14 kun ortiqcha bo'sh":"9 qo'zi · tug'ishdan 3 kungacha",m?11.3:8.1,m?"Har bo'sh kun ≈ 45 000 so'm":"Tug'ish kalendari bo'yicha navbatchilik yo'q",m?'dairy':'lamb',m?'kuy':''],
+ ['wheat','amber','Yem isrofi',"Oxurda qoldiq 9% (norma 3–5%)",6.8,"Og'il 3 ratsioni qayta hisoblansin",'ration'],
+ ['box','red','Ombor kamomadi','Kunjara 1.2 t yetishmaydi',4.1,'Ombor sanog\'i va sarf mos emas','ctrl','omb'],
+ [m?'milk':'scale',m?'blue':'teal',m?"To'kilgan sut":"Vazn o'smagan partiya",m?'0.7 t · antibiotik muddati':"P-14 · 21 kunda +1.1 kg",m?3.6:2.9,m?'Mastitni erta topish (CMT)':'Ratsion va gijja tekshirilsin',m?'dairy':'sched',m?'sut':''],
+ ['cash','violet','Kassa va to\'lov farqi','Click 0.8 + bekor chek 1.9',2.7,'3 tranzaksiya bankka tushmagan','ctrl','sig'],
+ ['coin','violet','Tasdiqsiz chegirma','6 chek · Yangi bozor',1.4,'Chegirma faqat tasdiq bilan','ctrl','sig']]};
+const lsum=()=>LEAK().reduce((a,x)=>a+x[4],0);
+const f1=v=>v.toFixed(1).replace('.',',');
+BK.leak=()=>{const L=LEAK(),s=lsum();return `<button class="lkc press" data-go="money"><div class="row" style="justify-content:space-between"><span class="lkh">${ic('alert')}Pul qayerga ketyapti · noyabr</span><span class="qx">${ic('chev')}</span></div>
+ <div class="lkv"><b class="num">${f1(s)} mln</b><span>yo'qotish = foydaning ${Math.round(s/452*100)}%</span></div>
+ <div class="lkbar">${L.map(x=>`<i style="flex:${x[4]};background:${QT[x[1]]}"></i>`).join('')}</div>
+ <div class="lkl">${L.slice(0,3).map(x=>`<span><i style="background:${QT[x[1]]}"></i>${x[2]} ${f1(x[4])}</span>`).join('')}</div>
+ <div class="lks">${ic('check')}Oldini olsa bo'ladi: <b>${f1(s*.62)} mln</b> / oy</div></button>`};
+BK.sig=()=>`<button class="lkc press sigc" data-go="ctrl" data-arg="sig"><div class="row" style="justify-content:space-between"><span class="lkh">${ic('alert')}Nazorat signallari · 7 ta</span><span class="qx">${ic('chev')}</span></div>
+ <div class="lkv"><b class="num">35,2 mln</b><span>tekshirilishi kerak bo'lgan summa</span></div>
+ <div class="sgl"><span class="bad">Dublikat faktura · 24 mln</span><span class="bad">Kunjara kamomadi · 4,1 mln</span><span class="warn">Bekor cheklar · 1,9 mln</span></div></button>`;
+const MT=[['loss',"Yo'qotishlar"],['cost','Tannarx'],['cash','Pul oqimi'],['plan','Prognoz']];
+V.money={h:d=>{const m=MT.some(x=>x[0]===d.arg)?d.arg:'loss',mol=isMol(),L=LEAK(),s=lsum();
+ const T={
+ loss:()=>`<div class="card dhero lhero"><span class="mute">Noyabrda yo'qotilgan pul</span><b class="num">${f1(s)} mln so'm</b><small>Foydaning ${Math.round(s/452*100)}%. Shundan ${f1(s*.62)} mln ni ilova signallari bilan oldini olsa bo'ladi.</small><div class="lkbar" style="margin-top:12px">${L.map(x=>`<i style="flex:${x[4]};background:${QT[x[1]]}"></i>`).join('')}</div></div>
+  <div class="h3">Eng kattasidan boshlab</div>
+  ${L.slice().sort((a,b)=>b[4]-a[4]).map(([i,t,n,s2,v,fix,g,a])=>`<button class="lrow press" style="--qc:${QT[t]}" data-go="${g}"${a?` data-arg="${a}"`:''}><span class="qi">${ic(i)}</span><span class="lt"><b>${n}</b><small>${s2}</small><em>${ic('check')}${fix}</em></span><span class="lr"><b class="num">−${f1(v)}</b><small>mln</small></span></button>`).join('')}
+  <div class="rnote">Har qator event'dan hisoblanadi: nobud aktidan, sanoqdan, ratsion va ombor sanog'idan, kassadan. Qo'lda kiritish yo'q.</div>`,
+ cost:()=>{const c=mol?[['Yem',62,23800],['Ish haqi',13,5000],['Vet, dori',6,2300],['Transport',5,1900],['Amortizatsiya',6,2300],['Yo\'qotishlar',4,1500],['Boshqa',4,1600]]:[['Yem',58,23800],['Ish haqi',15,6150],['Vet, dori',7,2870],['Transport',6,2460],['Amortizatsiya',5,2050],['Yo\'qotishlar',5,2050],['Boshqa',4,1620]];
+  const tc=c.reduce((a,x)=>a+x[2],0),sp=mol?52000:58000,mg=Math.round((sp-tc)/sp*100);
+  return `${BK.kpi({it:[['1 kg tirik vazn tannarxi',fmt(tc)+" so'm",'reja '+fmt(mol?37000:40000),tc>(mol?37000:40000)?'warn':'ok'],['Sotuv narxi',fmt(sp)+" so'm",'tirik vazn, kg',''],['Marja','  '+mg+'%','+2 p.p. oktyabrga','ok'],['Zararsizlik nuqtasi',fmt(Math.round(tc*1.04))+" so'm",'qarz foizi bilan','']]})}
+  <div class="card mb"><b>1 kg tannarx tarkibi</b>${c.map(([n,p,v])=>pbar(n+' · '+p+'%',fmt(v)+" so'm",p/62*100,n==='Yo\'qotishlar'?'bad':'')).join('')}</div>
+  <div class="h3">Partiyalar bo'yicha tannarx (kg)</div>
+  ${(mol?[['P-11 Gereford','34 200','ok','Yaxshi: +1.4 kg/kun'],['P-12 Simmental','37 900','ok','Rejada'],['P-14 Qozoq oqbosh','44 600','bad','O\'sish sekin, yem ko\'p']]:[['P-08 Hisor','37 100','ok','Yaxshi'],['P-11 Arashan','40 300','ok','Rejada'],['P-14 Jaydari','47 800','bad',"O'sish sekin, gijja"]]).map(([n,v,t,s3])=>`<div class="hpl"><span class="hpi ${t==='bad'?'vk':'em'}">${ic('clip')}</span><div style="flex:1;min-width:0"><b>${n}</b><small>${s3}</small></div><b class="num ${t==='bad'?'lred':''}">${v}</b></div>`).join('')}
+  <div class="rnote">Yem narxi ombor kirimidan, sarf ratsiondan, o'sish haftalik tortishdan avtomatik olinadi.</div>`},
+ cash:()=>{const D=[612,598,571,420,436,452,468,401,415,432,447,382,396,410,268,281,296,310,212,229,247,262,279,296,313,331,349,368,386,405],W=330,H=140,L0=6,X=i=>L0+i*(W-L0*2)/(D.length-1),Y=v=>H-14-(v-150)/(650-150)*(H-24);
+  const p=D.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(''),mi=D.indexOf(Math.min(...D));
+  return `${BK.kpi({it:[["Bank + kassa bugun",'612 mln','3 hisob, 3 kassa','ok'],['30 kunda kirim','1 418 mln','sotuv + qarz qaytishi','ok'],['30 kunda chiqim','1 625 mln','yem, oylik, soliq',''],['Eng past nuqta','212 mln','19-dekabr','warn']]})}
+  <div class="card mb"><b>Pul qoldig'i prognozi, 30 kun</b><svg viewBox="0 0 ${W} ${H}" class="lacs"><line x1="0" x2="${W}" y1="${Y(250)}" y2="${Y(250)}" class="now"/><text x="${W-4}" y="${Y(250)-4}" text-anchor="end">xavfsiz chegara 250 mln</text><path d="${p}L${X(D.length-1)} ${H}L${X(0)} ${H}Z" fill="color-mix(in srgb,var(--p-brand),transparent 85%)"/><path d="${p}" class="lc" style="animation:none;stroke-dashoffset:0"/><circle cx="${X(mi)}" cy="${Y(D[mi])}" r="5" fill="var(--p-warn)"/><text x="${X(mi)}" y="${Y(D[mi])+16}" text-anchor="middle" class="pkt">212 mln</text></svg>
+  <div class="dnote warn">19-dekabrda qoldiq xavfsiz chegaradan pastga tushadi. Yem to'lovini (96 mln) 2 qismga bo'lsangiz, 250 mln dan tushmaydi.</div></div>
+  <div class="h3">Katta to'lovlar kalendari</div>
+  ${[['3-dek','Yem: Agro Invest','−96 mln','bad'],['5-dek','Oylik, 48 xodim','−180 mln',''],['10-dek',"Go'sht kombinati to'lovi",'+212 mln','ok'],['15-dek','Vet-farm: dori','−14 mln',''],['20-dek',"Soliq: QQS va daromad",'−64 mln',''],['25-dek','Lizing: aralashtirgich','−45 mln','']].map(([d2,n,v,t])=>`<div class="hpl"><span class="hpi ${t==='ok'?'em':t==='bad'?'vk':'tor'}">${ic('cal')}</span><div style="flex:1;min-width:0"><b>${n}</b><small>${d2}</small></div><b class="num ${t==='ok'?'lgrn':''}">${v}</b></div>`).join('')}`},
+ plan:()=>`<div class="card dhero"><span class="mute">Dekabr sof foyda prognozi</span><b class="num" id="pf">478 mln so'm</b><small id="pfs">Oraliq 440–505 mln · noyabrda 452 mln</small></div>
+  <div class="card mb"><b>"Agar ... bo'lsa" hisobi</b>
+   <div class="wif"><div class="row" style="justify-content:space-between"><span>Yem narxi</span><b class="num" id="wf1">0%</b></div><input type="range" min="-15" max="25" value="0" id="r1"></div>
+   <div class="wif"><div class="row" style="justify-content:space-between"><span>Sotuv narxi</span><b class="num" id="wf2">0%</b></div><input type="range" min="-15" max="15" value="0" id="r2"></div>
+   <div class="wif"><div class="row" style="justify-content:space-between"><span>Yo'qotishlar kamayishi</span><b class="num" id="wf3">0%</b></div><input type="range" min="0" max="100" step="10" value="0" id="r3"></div>
+   <div class="dnote" id="wfn">Slayderlarni suring: foyda darhol qayta hisoblanadi.</div></div>
+  <div class="h3">Prognozga nima ta'sir qiladi</div>
+  ${[['coin','ok',"Yangi yil oldidan sotuv +12%",'+38 mln'],['wheat','warn','Yem narxi +4% (dekabr kontrakti)','−24 mln'],['alert','ok',"Yo'qotishlarning yarmini to'xtatish",'+'+f1(s/2)+' mln'],['users','',"Yillik bonus zaxirasi",'−16 mln']].map(([i,t,n,v])=>`<div class="hpl"><span class="hpi ${t==='ok'?'em':t==='warn'?'vit':'tor'}">${ic(i)}</span><div style="flex:1;min-width:0"><b>${n}</b></div><b class="num">${v}</b></div>`).join('')}`};
+ return `<div class="body" data-notx>${hdr("Har bir so'm hisobda","Namangan klasteri · noyabr 2026")}<div class="pad"><div class="chips hflt dtabs">${MT.map(([k,l])=>`<button class="${k===m?'on':''}" data-go="money" data-how="fade" data-arg="${k}">${l}</button>`).join('')}</div><div class="st"><div style="--i:0">${T[m]()}</div></div><div style="height:110px"></div></div></div>${tabs('rep')}`},
+ i(el){anim(el);const r=[1,2,3].map(i=>$('#r'+i,el));if(r[0]){const s=lsum(),calc=()=>{const f=+r[0].value,p=+r[1].value,l=+r[2].value;const v=Math.round(1480*(1+p/100)-610*(1+f/100)-392+s*l/100);
+  $('#wf1',el).textContent=(f>0?'+':'')+f+'%';$('#wf2',el).textContent=(p>0?'+':'')+p+'%';$('#wf3',el).textContent=l+'%';$('#pf',el).textContent=fmt(v)+" mln so'm";$('#pfs',el).textContent=`Asosiy prognozdan ${v-478>=0?'+':''}${v-478} mln`;
+  $('#wfn',el).textContent=v<420?"Foyda rejadan (420 mln) past: narxni ko'taring yoki yem kontraktini qayta ko'ring.":v>520?"Yaxshi stsenariy: qo'shimcha foydani yem zaxirasiga qo'yish mumkin.":'Foyda reja oralig\'ida.';$('#wfn',el).className='dnote'+(v<420?' warn':'')};r.forEach(x=>x.oninput=()=>{calc();hap('sel')});calc()}}};
+/* BUXGALTER: nazorat markazi */
+const CT=[['sig','Signallar'],['omb','Ombor solishtirish'],['qarz','Qarzlar'],['yop','Oyni yopish']];
+const CSIG=[['bad','doc','Dublikat faktura','Agro Invest · №AI-2291 ikki marta kiritilgan','24,0 mln','To\'lov to\'xtatildi'],
+ ['bad','box','Kunjara kamomadi','Ombor: kutilgan 11.4 t, sanoq 10.2 t','4,1 mln','Ravshandan tushuntirish'],
+ ['warn','cash','Bekor qilingan cheklar','Yangi bozor · 18:40–19:10 da 4 ta','1,9 mln','Kamera kadri bilan solishtirish'],
+ ['warn','coin','Tasdiqsiz chegirma','6 chek, chegirma 7–10%','1,4 mln','Rahbar tasdig\'i kerak'],
+ ['warn','cash','Click farqi','3 tranzaksiya bankka tushmagan','0,8 mln','Bank ko\'chirmasi so\'raldi'],
+ ['warn','wheat',"Yem sarfi normadan yuqori","Og'il 3 · +9% (7 kun)",'2,3 mln','Zootexnikka vazifa'],
+ ['warn','pill','Hisobsiz dori chiqimi','Antibiotik 4 flakon, vet yozmagan','0,7 mln','Vetdan tasdiq']];
+V.ctrl={h:d=>{const m=CT.some(x=>x[0]===d.arg)?d.arg:'sig';
+ const T={
+ sig:()=>`<div class="card dhero lhero"><span class="mute">Tekshirilishi kerak</span><b class="num">35,2 mln so'm</b><small>7 signal · 2 tasi jiddiy. Har biri avtomatik topildi: faktura, ombor sanog'i, kassa, bank.</small></div>
+  ${CSIG.map(([t,i,n,s2,v,a],k)=>`<div class="sgr ${t}" data-k="${k}"><div class="row" style="gap:10px;align-items:flex-start"><span class="qi" style="--qc:${t==='bad'?QT.red:QT.amber}">${ic(i)}</span><div style="flex:1;min-width:0"><b>${n}</b><small>${s2}</small></div><b class="num ${t==='bad'?'lred':''}">${v}</b></div><div class="sga"><span class="mute">${a}</span><button class="sgb">Hal qilindi</button></div></div>`).join('')}`,
+ omb:()=>`<div class="rnote" style="margin-top:0">Formula: boshlang'ich qoldiq + kirim − ratsion bo'yicha sarf = kutilgan qoldiq. Haftalik sanoq bilan solishtiriladi. Norma ±2%.</div>
+  <div class="card mb"><table class="sgt ombt"><tr><th>Mahsulot</th><th>Kutilgan</th><th>Sanoq</th><th>Farq</th></tr>
+  ${[['Silos','412 t','409 t','−0.7%','ok'],['Pichan','86 t','85 t','−1.2%','ok'],['Arpa','38.0 t','37.6 t','−1.1%','ok'],['Kunjara','11.4 t','10.2 t','−10.5%','bad'],['Premiks','1.80 t','1.79 t','−0.6%','ok'],['Ivermektin','24 fl','24 fl','0','ok'],['Antibiotik','36 fl','32 fl','−4 fl','warn']].map(([n,a,b2,f,t])=>`<tr><td>${n}</td><td class="num">${a}</td><td class="num">${b2}</td><td class="num"><b class="${t==='bad'?'lred':t==='warn'?'lamb2':''}">${f}</b></td></tr>`).join('')}</table></div>
+  <div class="dnote warn">Kunjara: 1.2 t (4.1 mln so'm) yetishmaydi. Oxirgi 3 chiqim nakladnoysiz. Ombor mas'uliga vazifa yuborildi.</div>`,
+ qarz:()=>`${BK.kpi({it:[['Bizdan qarz (debitor)','38 mln','5 mijoz','warn'],['Bizning qarz (kreditor)','110 mln','3 yetkazib beruvchi','']]})}
+  <div class="h3">Debitorlar, muddati bo'yicha</div>
+  <div class="card mb">${pbar('0–30 kun · 2 mijoz','21 mln',21/38*100)}${pbar('31–60 kun · 1 mijoz','5 mln',5/38*100,'warn')}${pbar('60+ kun · 2 mijoz · xavfli','12 mln',12/38*100,'bad')}</div>
+  ${[['"Barakat" restorani','8.4 mln','74 kun','bad'],["Do'stlik oshxonasi",'3.6 mln','63 kun','bad'],['Halol Meat','5.0 mln','41 kun','warn']].map(([n,v,dd2,t])=>`<div class="hpl"><span class="hpi ${t==='bad'?'vk':'vit'}">${ic('user')}</span><div style="flex:1;min-width:0"><b>${n}</b><small>${dd2} · avtomatik eslatma SMS ketdi</small></div><b class="num">${v}</b></div>`).join('')}
+  <div class="h3">Biz to'laydigan</div>
+  ${[['Agro Invest · yem','96 mln','3-dekabr'],['Vet-farm · dori','14 mln','15-dekabr']].map(([n,v,dd2])=>`<div class="hpl"><span class="hpi tor">${ic('truck')}</span><div style="flex:1;min-width:0"><b>${n}</b><small>${dd2}</small></div><b class="num">${v}</b></div>`).join('')}`,
+ yop:()=>`${BK.steps({it:[['Bank va to\'lov tizimlari sverkasi','Payme, Click, 3 bank hisobi · Click farqi 0.8 mln','done'],['Kassalar','3 filial kassasi mos','done'],['Ombor inventarizatsiyasi','Kunjara kamomadi hal qilinmagan','now'],['Ish haqi va KPI bonuslari','48 xodim · 180 mln hisoblandi','done'],['Jonivorlarni qayta baholash','Biologik aktiv: vazn × bozor narxi','todo'],['Amortizatsiya','Aralashtirgich, bino, transport','done'],["1C ga yuborish","EnterpriseData XML",'todo']]})}
+  <button class="cta" data-go="exp" data-arg="1c" style="margin-top:12px"><span>1C ga eksport</span></button>`};
+ return `<div class="body" data-notx>${hdr('Nazorat markazi',"Buxgalter · noyabr 2026")}<div class="pad"><div class="chips hflt dtabs">${CT.map(([k,l])=>`<button class="${k===m?'on':''}" data-go="ctrl" data-how="fade" data-arg="${k}">${l}</button>`).join('')}</div><div class="st"><div style="--i:0">${T[m]()}</div></div><div style="height:110px"></div></div></div>`},
+ i(el){anim(el);const t=$('.dtabs .on',el);if(t)t.scrollIntoView({inline:'center',block:'nearest'});$$('.sgb',el).forEach(b=>b.onclick=()=>{const r=b.closest('.sgr');r.classList.add('done');b.textContent='✓ Yopildi';snd('success');hap('success');toast('Signal yopildi · izoh tarixga yozildi')})}};
+Object.assign(QAM,{money:['alert','red',"Qayerda pul yo'qolyapti"],ctrl:['check','red','Kamomad, farq, dublikat']});
+{const fx1=v10Fix;v10Fix=function(){fx1();
+ const R8=RD[8],R7=RD[7];
+ if(R8&&!R8.b.some(b=>b.k==='leak'))R8.b.splice(1,0,{k:'leak'});
+ if(R7&&!R7.b.some(b=>b.k==='sig'))R7.b.splice(1,0,{k:'sig'});
+ [[8,['alert',"Pul yo'qotishlari",'money']],[8,['chart','Tannarx va pul oqimi','money','cost']],[7,['check','Nazorat markazi','ctrl']],[7,['box','Ombor solishtirish','ctrl','omb']]].forEach(([ri,it])=>{const r=RD[ri];if(!r)return;const q=r.b.find(b=>b.k==='qa');if(q&&!q.it.some(x=>x[1]===it[1]))q.it.unshift(it)})};v10Fix()}
+Object.assign(QAL,{'Tannarx va pul oqimi':['chart','green','1 kg tannarx, 30 kun pul'],'Ombor solishtirish':['box','amber','Kutilgan va haqiqiy qoldiq']});
+FLOW.splice(2,0,["Har bir so'm hisobda",[['money',"Direktor: yo'qotishlar"],['money:cost','Tannarx'],['money:cash','Pul oqimi'],['money:plan','Prognoz va "agar"'],['ctrl','Buxgalter: signallar'],['ctrl:omb','Ombor solishtirish'],['ctrl:qarz','Qarzlar'],['ctrl:yop','Oyni yopish']]]);
+$('#flow').innerHTML=FLOW.map(([g,it])=>`<b>${g}</b>`+it.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('')).join('');
+$('#flow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!/^(money|ctrl)/.test(b.dataset.v))return;e.stopImmediatePropagation();e.preventDefault();const[v,a]=b.dataset.v.split(':');S.role=v==='money'?8:7;try{markRole()}catch(x){}hist=[];go(v,'fade',{arg:a||''})},true);
 
 /* scale */
 const pw=$('#pw');function fit(){const w=pw.clientWidth,h=innerHeight-24;const s=Math.min(1,w/414,Math.max(.62,h/868));S.s=s;document.documentElement.style.setProperty('--s',s)}
