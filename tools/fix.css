@@ -1,0 +1,54 @@
+
+/* ===== v12: audit tuzatishlari (2026-12-02) ===== */
+/* K1 tug'ish navbati: .lrow boshqa ekranda flex qatorga aylangan edi */
+#lls .lrow{display:block;padding:12px 14px}
+#lls .lrow>.row{flex-wrap:nowrap;align-items:flex-start;gap:10px}
+#lls .lrow>.row>b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lls .lrow .chip{flex:none;white-space:nowrap}
+#lls .lrow .mbtn{white-space:nowrap;width:auto;padding:0 14px}
+/* K4 bosh ekran: manzara ixcham, ish birinchi ekranda */
+.hband.hscn{padding-top:46px;padding-bottom:44px}
+.hband.hscn .big{font-size:52px}
+.hband.hscn .hv,.hband.hscn>.row{margin-block:2px}
+@media (max-height:700px){.hband.hscn{padding-top:40px;padding-bottom:34px}.hband.hscn .big{font-size:44px}}
+/* Y1 tab bar: o'rtadagi tugma oddiy, yozuvli tab */
+.tabs .fab{width:52px;height:30px;border-radius:15px;margin:0 auto;box-shadow:none}
+.tabs .fab .ic{width:22px;height:22px}
+.tabs button .fl{font-size:12px;font-weight:650}
+/* Y6 kontrast */
+.tabs button{color:color-mix(in srgb,var(--p-ink) 72%,var(--p-bg))}
+.cta:disabled,.cta[disabled]{opacity:1!important;background:var(--p-surf2)!important;color:color-mix(in srgb,var(--p-ink) 70%,var(--p-bg))!important;box-shadow:none!important}
+.why{font-size:13px;font-weight:600;color:color-mix(in srgb,var(--p-ink) 75%,var(--p-bg));text-align:center;margin:0 0 8px}
+.tl{text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 18px rgba(0,0,0,.45)}
+.view.splash .shade{background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.62) 100%)!important}
+/* Y5 bosish maydoni kamida 44 pt */
+.hit44{position:relative}
+.hit44::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+/* Y7 dasturchi yorliqlari yashiriladi */
+.view code,.devtag{display:none!important}
+/* O2 chek summasi bir qatorda */
+.rcamt,.view .rcp .big{white-space:nowrap;font-size:clamp(28px,9vw,40px)}
+/* O3 chatdagi tez javoblar: chek QR bilan bir xil klass to'qnashuvi */
+.cin .qr{width:auto;height:auto;background:none;padding:0 0 2px;border-radius:0;flex:initial}
+.cin .qr button{height:40px}
+/* O5 orqaga tugmasi */
+.abk{width:44px!important;height:44px!important}
+/* O6 ertalabki xulosa */
+#evb0 .pad>div[style*="height:150px"]{height:24px!important}
+/* O9 sokin holatda manzara to'xtaydi */
+.calm .hscene *,.calm .hscene{animation-play-state:paused!important}
+/* P2 sanoq chizig'i yozuvi */
+.cline span{top:auto;bottom:6px;left:8px;transform:none;font-size:12px;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:6px}
+/* Y11 til tanlash */
+.lseg{display:flex;gap:6px}
+.lseg button{flex:1;height:44px;border-radius:12px;background:var(--p-surf);font-weight:650;color:var(--p-ink)}
+.lseg button.on{background:var(--p-ink);color:var(--p-bg)}
+/* demo yorlig'i */
+.demod{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:7px;background:rgba(255,255,255,.18);margin-left:6px;vertical-align:1px}
+
+.tg::before{content:"";position:absolute;left:-4px;right:-4px;top:-6px;bottom:-6px}
+/* O1 xarita: ID faqat tanlangan va geozonadan chiqqan jonivorda, qolgani nuqta */
+#gcw .cw text{display:none}
+#gcw .cw.sel text,#gcw .cw.out text{display:block}
+/* K4 hero ustidagi yorliqlar manzara ustida o'qilsin */
+.hband.hscn .pill{background:rgba(8,20,14,.42)!important}
