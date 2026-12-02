@@ -1234,6 +1234,40 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .ccr b{display:block;font-size:14.5px}.ccr small{display:block;font-size:13px;color:#aab3a6;line-height:1.4;margin-top:2px}
 .cbest{margin-top:8px;background:#243026;border-radius:12px;padding:9px 11px;font-size:13.5px;font-weight:650;color:#c9f5d6}
 
+/* sut fermasi */
+.dtabs{margin-bottom:12px}
+.dhero{margin-bottom:14px;background:var(--p-brandS)}
+.dhero span{display:block;font-size:13px}.dhero b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;margin:2px 0}.dhero small{display:block;font-size:12.5px;color:var(--p-mute);line-height:1.35}
+.dlev{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:16px;background:var(--p-surf);margin-bottom:8px}
+.dlev b{display:block;font-size:14.5px}.dlev small{display:block;font-size:12.5px;color:var(--p-mute);line-height:1.3}
+.dlev .dv{font-size:15px;white-space:nowrap}.dlev .dv.bad{color:var(--p-bad)}.dlev .dv.warn{color:var(--p-warn)}.dlev .dv.ok{color:var(--p-ok)}
+.dcw{flex-wrap:nowrap}.dcw button{height:38px;padding:0 13px;font-size:14px}
+.lacs{display:block;width:100%;height:auto;margin-top:4px}
+.lacs text{font:600 9.5px -apple-system,Onest,system-ui;fill:var(--p-mute)}
+.lacs .zl{font-weight:750}
+.lacs .z1{fill:color-mix(in srgb,var(--p-brand),transparent 90%)}.lacs .z2{fill:color-mix(in srgb,var(--p-brand),transparent 94%)}.lacs .z3{fill:color-mix(in srgb,var(--p-warn),transparent 92%)}.lacs .z4{fill:color-mix(in srgb,var(--p-mute),transparent 88%)}
+.lacs .lc{fill:none;stroke:var(--p-brand);stroke-width:3;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:lcIn 1.2s .1s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes lcIn{to{stroke-dashoffset:0}}
+.lacs .pk{fill:var(--p-tag);stroke:var(--p-ink);stroke-width:1.5}.lacs .pkt{font-weight:800;fill:var(--p-ink)}
+.lacs .now{stroke:var(--p-ink);stroke-width:1.2;stroke-dasharray:3 3}.lacs .nowc{fill:var(--p-ink);stroke:var(--p-bg);stroke-width:2.5}
+.lacs .band{fill:color-mix(in srgb,var(--p-brand),transparent 75%)}
+.lacs .cp{fill:var(--p-brand);stroke:var(--p-bg);stroke-width:2}.lacs .cp.bad{fill:var(--p-bad)}
+.dpb{margin:8px 0}.dpb span{font-size:13.5px}.dpb b{font-size:13.5px}
+.dpb .bar{height:8px;border-radius:4px;background:var(--p-bg);overflow:hidden;margin-top:4px}
+.card .dpb .bar{background:color-mix(in srgb,var(--p-mute),transparent 85%)}
+.dpb .bar i{display:block;height:100%;border-radius:4px;background:var(--p-brand);animation:wbIn .8s both;transform-origin:left}
+.dpb .bar i.warn{background:var(--p-warn)}.dpb .bar i.acc{background:var(--p-acc)}.dpb .bar i.bad{background:var(--p-bad)}
+.ktl{display:flex;gap:3px;margin-top:10px;height:46px}.ktl .kseg{height:46px;box-sizing:border-box}
+.kseg{border-radius:8px;background:color-mix(in srgb,var(--p-mute),transparent 85%);display:flex;align-items:center;padding:0 6px;overflow:hidden}
+.kseg span{font-size:11.5px;font-weight:700;line-height:1.25}
+.kseg.past{background:color-mix(in srgb,var(--p-acc),transparent 60%)}.kseg.win{background:var(--p-brand);color:var(--p-onb)}
+.dbars{display:flex;align-items:flex-end;gap:2px;height:110px;margin-top:10px}
+.dbars i{flex:1;background:color-mix(in srgb,var(--p-brand),transparent 45%);border-radius:3px 3px 1px 1px;animation:wbIn .6s both;transform-origin:bottom}
+.dbars i.t{background:var(--p-brand)}
+.wbar .wl{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--p-mute);font-weight:650}
+.dnote{font-size:13px;font-weight:650;margin-top:6px;padding:7px 10px;border-radius:10px;background:var(--p-brandS)}
+.dnote.warn{background:var(--p-warnS)}
+
 
 /* ===== ILOVA REJIMI: faqat telefon ekrani ===== */
 html,body{margin:0!important;padding:0!important;height:100%;overflow:hidden;background:#0b0e0c!important;overscroll-behavior:none;-webkit-text-size-adjust:100%}
@@ -3268,6 +3302,84 @@ V.count={cls:'cam cnt2',sb:()=>'#f2f3f5',h:d=>{const mol=isMol(),m=d.arg==='rfid
   const tk=every(()=>{if(n>=410){clearInterval(tk);$('#cst',el).textContent='Sanoq tugadi · 06:42';snd('unknown');hap('med');later(()=>{$('#cres',el).classList.add('on');$('#cres',el).scrollIntoView({behavior:RM()?'auto':'smooth',block:'nearest'})},500);return}spawn()},m==='rfid'?720:620);
   if(m==='cam'){let s=2;every(()=>{const t=$('#ctm',el);if(t)t.textContent='06:41:'+String(++s).padStart(2,'0')},1000)}
   $('#cok',el).onclick=()=>go('done','up',{t:"Mas'ulga yuborildi",l:[[mol?"Og'il":"Qo'ra",'4'],['Usul',m==='rfid'?'RFID':'Kamera'],['Sanaldi','410'],['Farq','−2 bosh']],soft:1})}};
+
+
+/* ===================== v10e: SUT FERMASI (Sarvar aka feedbacki) ===================== */
+const wood=(t,a,b=.2,c=.004)=>a*Math.pow(Math.max(t,1),b)*Math.exp(-c*t);
+const DCOW=[
+ {id:'0611',br:'Simmental',lac:3,dim:78,a:16.4,today:24.6,st:'Kuyikishda · bugun 16:00–22:00',tone:'warn'},
+ {id:'0542',br:'Golshtin',lac:2,dim:132,a:20.5,today:29.8,st:"Bo'g'oz · 64-kun",tone:'ok'},
+ {id:'0627',br:'Simmental',lac:4,dim:41,a:15.8,today:22.1,st:"Mastit · sut to'kiladi 5 kun",tone:'bad'},
+ {id:'0670',br:'Golshtin',lac:3,dim:318,a:19.6,today:11.4,st:"Quruq davrga o'tkazing · tug'ishga 35 kun",tone:'bad'}];
+const dpeak=c=>{const t=Math.round(.2/.004);return [t,wood(t,c.a)]};
+const d305=c=>{let s=0;for(let t=1;t<=305;t++)s+=wood(t,c.a);return Math.round(s)};
+function lacSvg(c){const W=330,H=150,L=28,B=128,mx=42,X=t=>L+t/330*(W-L-6),Y=v=>B-v/mx*(B-12);
+ let p='';for(let t=1;t<=330;t+=4)p+=`${t===1?'M':'L'}${X(t).toFixed(1)} ${Y(wood(t,c.a)).toFixed(1)}`;
+ const [pt,pv]=dpeak(c),dv=wood(c.dim,c.a);
+ return `<svg viewBox="0 0 ${W} ${H}" class="lacs">
+  <rect x="${X(0)}" y="10" width="${X(100)-X(0)}" height="${B-10}" class="z1"/><rect x="${X(100)}" y="10" width="${X(200)-X(100)}" height="${B-10}" class="z2"/><rect x="${X(200)}" y="10" width="${X(305)-X(200)}" height="${B-10}" class="z3"/><rect x="${X(305)}" y="10" width="${X(330)-X(305)}" height="${B-10}" class="z4"/>
+  ${[0,10,20,30,40].map(v=>`<text x="${L-4}" y="${Y(v)+3}" text-anchor="end">${v}</text>`).join('')}
+  ${[0,100,200,305].map(t=>`<text x="${X(t)}" y="${H-4}" text-anchor="middle">${t}</text>`).join('')}
+  <text x="${(X(0)+X(100))/2}" y="22" text-anchor="middle" class="zl">Erta</text><text x="${(X(100)+X(200))/2}" y="22" text-anchor="middle" class="zl">O'rta</text><text x="${(X(200)+X(305))/2}" y="22" text-anchor="middle" class="zl">Kech</text><text x="${(X(305)+X(330))/2}" y="22" text-anchor="middle" class="zl">Quruq</text>
+  <path d="${p}" class="lc"/>
+  <circle cx="${X(pt)}" cy="${Y(pv)}" r="4" class="pk"/><text x="${X(pt)}" y="${Y(pv)-8}" text-anchor="middle" class="pkt">cho'qqi ${pv.toFixed(1)} l</text>
+  <line x1="${X(c.dim)}" x2="${X(c.dim)}" y1="10" y2="${B}" class="now"/><circle cx="${X(c.dim)}" cy="${Y(dv)}" r="6" class="nowc"/>
+ </svg>`}
+const DT=[['foyda','Foyda'],['lak','Laktatsiya'],['kuy','Kuyikish'],['buz','Buzoqlar'],['sut','Sut miqdori'],['rat','Ratsion']];
+const pbar=(l,v,p,t)=>`<div class="dpb"><div class="row" style="justify-content:space-between"><span>${l}</span><b class="num">${v}</b></div><div class="bar"><i class="${t||''}" style="width:${Math.min(100,p)}%"></i></div></div>`;
+V.dairy={h:d=>{const m=DT.some(x=>x[0]===d.arg)?d.arg:'foyda';S.dc=S.dc||'0611';
+ const tab={
+ foyda:()=>`<div class="card dhero"><span class="mute">Bugun bir sigirdan sof foyda (sut − yem)</span><b class="num">63 300 so'm</b><small>24.1 l × 5 200 so'm = 125 300 · yem 62 000 · reja 55 000 dan yuqori</small></div>
+  <div class="h3">Sut fermasida foyda shu 6 joydan</div>
+  ${[['lak','drop','Cho\'qqi sut','31.2 l',"Cho'qqida +1 l = laktatsiyada +200 l",'ok'],['kuy','flame',"Bo'sh kunlar (servis davri)",'94 kun',"Har ortiqcha kun ≈ 45 000 so'm yo'qotish",'warn'],['buz','chart',"Buzoq o'sishi",'+0.74 kg/kun','Reja 0.7–0.9 · 1 ta buzoq orqada','ok'],['sut','drop','Sut sifati (somatik hujayra)','182 ming','200 mingdan oshsa narx tushadi','ok'],['rat','wheat','Ratsion ta\'minoti','96%',"Yuqori sog'in guruhida protein kam",'warn'],['lak','alert','Quruq davr o\'z vaqtida','1 kechikdi',"0670: tug'ishga 35 kun, hali sog'ilmoqda",'bad']].map(([g,i,t,v,s,tn])=>`<button class="dlev" data-go="dairy" data-how="fade" data-arg="${g}"><span class="hpi ${tn==='bad'?'vk':tn==='warn'?'vit':'em'}">${ic(i)}</span><div style="flex:1;min-width:0"><b>${t}</b><small>${s}</small></div><b class="num dv ${tn}">${v}</b></button>`).join('')}`,
+ lak:()=>{const c=DCOW.find(x=>x.id===S.dc)||DCOW[0],[pt,pv]=dpeak(c);return `<div class="chips dcw">${DCOW.map(x=>`<button class="${x.id===c.id?'on':''}" data-c="${x.id}">${x.id}</button>`).join('')}</div>
+  <div class="card" style="margin:10px 0 12px"><div class="row" style="justify-content:space-between"><b>${c.id} · ${c.br} · ${c.lac}-laktatsiya</b>${chipH(c.tone,c.dim+'-kun')}</div><div class="mute" style="font-size:13px;margin:2px 0 6px">${c.st}</div>${lacSvg(c)}
+  <div class="mgrid"><div class="mtile"><span>Bugun</span><b>${c.today} l</b><em>kunlik 2 sog'in</em></div><div class="mtile"><span>Cho'qqi</span><b>${pv.toFixed(1)} l</b><em>${pt}-kunda</em></div><div class="mtile"><span>305 kunlik prognoz</span><b>${fmt(d305(c))} l</b><em class="ok">laktatsiya bo'yicha</em></div><div class="mtile"><span>Pasayish</span><b>6.8%</b><em>oyiga · reja 6–8%</em></div></div></div>
+  <div class="h3">Poda laktatsiya bosqichlari bo'yicha</div>
+  ${pbar("Erta (0–100 kun) · eng ko'p sut",'58 bosh',58/142*100*2.2)}${pbar("O'rta (100–200 kun) · urug'lantirish",'44 bosh',44/142*100*2.2)}${pbar("Kech (200–305 kun)",'28 bosh',28/142*100*2.2)}${pbar("Quruq davr (60 kun, tug'ishgacha)",'12 bosh',12/142*100*2.2,'acc')}
+  <div class="note" style="font-size:13px;color:var(--p-mute);margin-top:8px">Laktatsiya 305 kun. Cho'qqi 40–60 kunda. Tug'ishdan 60 kun oldin sog'ish to'xtatiladi (quruq davr).</div>`},
+ kuy:()=>`${BK.kpi({it:[["Bo'sh kunlar",'94 kun','reja < 110','ok'],["Urug'lantirish samarasi",'42%','reja 40%+','ok'],['Kuyikishni aniqlash','71%',"bo'yinbog' bilan, reja 70%+",'ok'],["Tug'ishlar oralig'i",'398 kun','reja 365–400','']]})}
+  <div class="h3">Bugun kuyikishda</div>
+  <div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><b>0611 · Simmental</b>${chipH('warn','06:10 dan')}</div>
+   <div class="ktl"><div class="kseg past" style="flex:5"><span>Boshlandi<br>06:10</span></div><div class="kseg win" style="flex:6"><span>Urug'lantirish<br>16:00–22:00</span></div><div class="kseg" style="flex:3"><span>Kech<br>22:00+</span></div></div>
+   <div class="mute" style="font-size:13px;margin-top:6px">Qoida: ertalab sezilsa kechqurun, kechqurun sezilsa ertasi ertalab urug'lantiriladi (12 soatdan keyin).</div>
+   <button class="mbtn" style="margin-top:10px;width:100%" data-go="breed">${ic('heart')}Urug'lantirishni yozish</button></div>
+  <div class="h3">Keyingi 21 kunda kutilayotgan kuyikishlar</div>
+  ${[['0592','Golshtin','3-dekabr','oxirgisi 12-noyabr + 21'],['0615','Simmental','5-dekabr',"tug'ishdan 52 kun · birinchi"],['0633','Golshtin','9-dekabr','oxirgisi 18-noyabr + 21'],['0648','Simmental','14-dekabr',"tug'ishdan 46 kun · birinchi"]].map(([id,b,dt,n])=>`<div class="hpl"><span class="hpi vit">${ic('flame')}</span><div style="flex:1;min-width:0"><b>${id} · ${b}</b><small>${n}</small></div>${chipH('',dt)}</div>`).join('')}
+  <div class="hpl"><span class="hpi vk">${ic('alert')}</span><div style="flex:1;min-width:0"><b>3 ta sigir 70 kundan beri kuyikmagan</b><small>Vet ko'rigi: tuxumdon kistasi, ozuqa yetishmasligi</small></div>${chipH('bad','Vetga')}</div>`,
+ buz:()=>`<div class="card" style="margin-bottom:12px"><b>O'sish: reja oralig'ida</b>${(()=>{const W=330,H=150,L=30,B=128,X=a=>L+a/120*(W-L-6),Y=v=>B-v/200*(B-10);const lo=a=>40+a*.7,hi=a=>40+a*.9;let band=`M${X(0)} ${Y(lo(0))}`;for(let a=0;a<=120;a+=10)band+=`L${X(a)} ${Y(lo(a))}`;for(let a=120;a>=0;a-=10)band+=`L${X(a)} ${Y(hi(a))}`;
+   const pts=[[3,41,'1288','ok'],[24,58,'1271','ok'],[46,66,'1255','bad'],[62,92,'1239','ok'],[98,113,'1206','ok']];
+   return `<svg viewBox="0 0 ${W} ${H}" class="lacs"><path d="${band}Z" class="band"/>${[0,50,100,150,200].map(v=>`<text x="${L-4}" y="${Y(v)+3}" text-anchor="end">${v}</text>`).join('')}${[0,30,60,90,120].map(a=>`<text x="${X(a)}" y="${H-4}" text-anchor="${a===120?'end':a===0?'start':'middle'}">${a} kun</text>`).join('')}
+   ${pts.map(([a,v,id,t])=>`<circle cx="${X(a)}" cy="${Y(v)}" r="5" class="cp ${t}"/><text x="${X(a)}" y="${Y(v)-9}" text-anchor="middle" class="pkt">${id}</text>`).join('')}</svg><div class="mlg"><span><i style="background:color-mix(in srgb,var(--p-brand),transparent 60%)"></i>reja: +0.7–0.9 kg/kun</span><span><i style="background:var(--p-bad)"></i>orqada</span></div>`})()}</div>
+  ${[['1288','Golshtin · 3 kun','41 kg tug\'ildi · og\'iz suti 4 l, 1.5 soatda ✓','ok','Yaxshi'],['1271','Simmental · 24 kun','58 kg · +0.71 kg/kun','ok','Rejada'],['1255','Golshtin · 46 kun','66 kg · +0.55 kg/kun · ich ketishi bo\'lgan','bad','Orqada'],['1239','Golshtin · 62 kun','92 kg · tug\'ilgan vaznidan 2.2 barobar','ok',"Sutdan ajratish"],['0981',"G'unajin · 14 oy",'372 kg · kattalar vaznining 57%','warn',"Urug'lantirishga tayyor"]].map(([id,a,n,t,l])=>`<div class="hpl"><span class="hpi ${t==='bad'?'vk':t==='warn'?'vit':'tor'}">${ic('scale')}</span><div style="flex:1;min-width:0"><b>${id} · ${a}</b><small>${n}</small></div>${chipH(t,l)}</div>`).join('')}
+  <div class="card" style="margin-top:12px"><b>Buzoq uchun asosiy me'yorlar</b>${[["Og'iz suti","Birinchi 2 soatda 4 l (vaznning 10%)"],["Tug'ilgandagi vazn",'Golshtin 38–45 kg, Simmental 40–45 kg'],["Kunlik o'sish",'Sutdan ajratishgacha 0.7–0.9 kg'],['Sutdan ajratish','8 haftada, vazni 2 barobar bo\'lganda'],["Urug'lantirish","13–15 oyda, kattalar vaznining 55–60%"],["Birinchi tug'ish",'22–24 oyda · har oy kechikish = qo\'shimcha xarajat']].map(([a,b])=>`<div class="pkv"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`,
+ sut:()=>{const dd=[2052,2071,2088,2066,2095,2110,2084,2102,2119,2097,2125,2131,2108,2140,2152,2129,2147,2158,2139,2161,2170,2149,2166,2175,2158,2181,2169,2177,2163,2180],mx=2300,mn=1900;
+  return `<div class="chips dcw" style="margin-bottom:12px"><button class="${S.dm==='oy'?'':'on'}" data-dm="kun">Kunlik</button><button class="${S.dm==='oy'?'on':''}" data-dm="oy">Oylik</button></div>
+  ${S.dm==='oy'?`${BK.kpi({it:[['Noyabr','66.4 t','+0.9% oktyabrga','ok'],["Bir sigirga",'23.9 l/kun','reja 23','ok'],['Sotildi','65.7 t',"zavodga · 341 mln so'm",'ok'],["To'kildi",'0.7 t','antibiotik kutish muddati','warn']]})}
+   <div class="card"><b>Oylar bo'yicha, tonna</b><div class="wbar" style="height:120px">${[['Iyul',58.2],['Avg',60.1],['Sen',63.1],['Okt',65.8],['Noy',66.4]].map(([l,v])=>`<i style="height:${(v-50)/18*100}%"><em>${v}</em><span class="wl">${l}</span></i>`).join('')}</div></div>`
+  :`${BK.kpi({it:[['Bugun','2 180 l','92 bosh sog\'ilmoqda','ok'],["Bir sigirga",'23.7 l','reja 23 l','ok'],["Ertalabki sog'in",'1 140 l','kechqurun 1 040 l',''],["To'kildi",'22 l','0627 · mastit','warn']]})}
+   <div class="card"><b>So'nggi 30 kun, litr</b><div class="dbars">${dd.map((v,i)=>`<i style="height:${(v-mn)/(mx-mn)*100}%" class="${i===dd.length-1?'t':''}"></i>`).join('')}</div><div class="row mute" style="justify-content:space-between;font-size:12px;margin-top:4px"><span>2-noyabr</span><span>bugun</span></div></div>`}
+  <div class="h3" style="margin-top:12px">Sut sifati (zavod narxiga ta'sir qiladi)</div>
+  ${pbar("Yog'lilik · reja 3.6%+",'3.8%',3.8/4.5*100)}${pbar('Oqsil · reja 3.2%+','3.3%',3.3/4*100)}${pbar('Somatik hujayra · reja < 200 ming','182 ming',182/400*100,'warn')}${pbar('Bakteriya · reja < 100 ming','64 ming',64/200*100)}
+  <div class="h3" style="margin-top:12px">Eng kam sut berayotganlar (tekshirish kerak)</div>
+  ${[['0670','11.4 l',"318-kun · quruq davrga o'tkazing"],['0588','14.2 l','−30% 3 kunda · kavsh kam'],['0627','22.1 l','mastit · sut to\'kilmoqda']].map(([id,v,n])=>`<div class="hpl"><span class="hpi vk">${ic('drop')}</span><div style="flex:1;min-width:0"><b>${id} · ${v}</b><small>${n}</small></div>${chipH('bad','Ko\'rish')}</div>`).join('')}`},
+ rat:()=>`<div class="card dhero"><span class="mute">Bugun aktiv ratsion</span><b class="num">96% ta'minlangan</b><small>Oxurdagi qoldiq 4% (reja 3–5%) · yem 62 000 so'm / bosh / kun · 1 litr sutga 2 570 so'm</small></div>
+  ${[["Yuqori sog'in · erta laktatsiya",'58 bosh · 650 kg · 31 l',[['Quruq modda','23.6 / 24.0 kg',98],['Energiya (NEL)','158 / 162 MJ',97],['Protein','3.48 / 3.90 kg',89,'warn'],['Mineral, premiks','0.25 / 0.25 kg',100]],'warn',"Protein 11% kam: +0.8 kg kunjara qo'shing"],
+    ["O'rta va kech laktatsiya",'72 bosh · 22 l',[['Quruq modda','20.8 / 21.0 kg',99],['Energiya (NEL)','128 / 130 MJ',98],['Protein','2.95 / 3.00 kg',98],['Mineral, premiks','0.22 / 0.22 kg',100]],'ok',"To'liq ta'minlangan"],
+    ['Quruq sigirlar','12 bosh · tug\'ishga 60 kun',[['Quruq modda','12.4 / 12.5 kg',99],['Energiya (NEL)','74 / 72 MJ',103,'warn'],['Protein','1.45 / 1.50 kg',97],['Mineral, anion tuzlar','0.18 / 0.18 kg',100]],'warn',"Energiya ortiqcha: semirib ketmasin"],
+    ['Buzoqlar (0–2 oy)','24 bosh',[['Sut / ZMS','6.0 / 6.0 l',100],['Starter yem','0.9 / 1.0 kg',90,'warn'],['Suv','toza, doim',100]],'ok','Rejada']].map(([g,s,it,t,n])=>`<div class="card" style="margin-bottom:10px"><div class="row" style="justify-content:space-between"><b>${g}</b>${chipH(t,t==='ok'?"To'liq":'Diqqat')}</div><div class="mute" style="font-size:13px;margin-bottom:6px">${s}</div>${it.map(([l,v,p,tn])=>pbar(l,v,p,tn)).join('')}<div class="dnote ${t}">${n}</div></div>`).join('')}
+  <button class="cta" data-go="ration"><span>Aralashtirgichga yuklash</span></button>`};
+ return `<div class="body" data-notx>${hdr('Sut fermasi',"Og'il 2 · 142 sog'in sigir · bugun")}<div class="pad">
+ <div class="chips hflt dtabs">${DT.map(([k,l])=>`<button class="${k===m?'on':''}" data-go="dairy" data-how="fade" data-arg="${k}">${l}</button>`).join('')}</div>
+ <div class="st"><div style="--i:0">${tab[m]()}</div></div><div style="height:40px"></div></div></div>`},
+ i(el,d){anim&&anim(el);const t=$('.dtabs .on',el);if(t)t.scrollIntoView({inline:'center',block:'nearest'});
+  $$('.dcw button',el).forEach(b=>b.onclick=()=>{S.dc=b.dataset.c;snd('tap');hap('sel');go('dairy','fade',{arg:'lak'})});
+  $$('[data-dm]',el).forEach(b=>b.onclick=()=>{S.dm=b.dataset.dm;snd('tap');go('dairy','fade',{arg:'sut'})})}};
+/* ulash: mol rejimida vet, mas'ul, direktor, buxgalter tez amallari */
+{const fx0=v10Fix;v10Fix=function(){fx0();if(!isMol())return;[[8,'Sut fermasi'],[2,'Sut fermasi'],[1,'Sut fermasi'],[7,'Sut fermasi']].forEach(([ri,l])=>{const r=RD[ri];if(!r)return;const q=r.b.find(b=>b.k==='qa');if(q&&!q.it.some(x=>x[2]==='dairy'))q.it.unshift(['drop',l,'dairy'])})};v10Fix()}
+FLOW.splice(2,0,['Sut fermasi',[['dairy','Foyda ko\'rsatkichlari'],['dairy:lak','Laktatsiya'],['dairy:kuy','Kuyikish'],['dairy:buz','Buzoqlar'],['dairy:sut','Sut miqdori'],['dairy:rat','Aktiv ratsion']]]);
+$('#flow').innerHTML=FLOW.map(([g,it])=>`<b>${g}</b>`+it.map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('')).join('');
+$('#flow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.v.startsWith('dairy'))return;e.stopImmediatePropagation();e.preventDefault();if(!isMol())setTur('mol');if(S.role==null)S.role=8;hist=[];go('dairy','fade',{arg:b.dataset.v.split(':')[1]||'foyda'})},true);
 
 /* scale */
 const pw=$('#pw');function fit(){const w=pw.clientWidth,h=innerHeight-24;const s=Math.min(1,w/414,Math.max(.62,h/868));S.s=s;document.documentElement.style.setProperty('--s',s)}
