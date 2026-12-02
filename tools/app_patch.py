@@ -41,5 +41,6 @@ JS=r'''
 }
 '''
 rep("\ngo('tur','fade');\n}\n</script>","\n"+JS+"go('tur','fade');\n}\n</script>")
+h=h.replace('href="apple-touch-icon.png"','href="apple-touch-icon-v2.png"')
 open(dst,'w').write(h)
 print('ok')
