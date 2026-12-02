@@ -3,7 +3,7 @@
  "short_name": "Chorvam",
  "display": "standalone",
  "start_url": "./",
- "background_color": "#0e6b3e",
+ "background_color": "#fbfaf6",
  "theme_color": "#0e6b3e",
  "icons": [
   {
@@ -13,5 +13,7 @@
   }
  ],
  "scope": "./",
- "lang": "uz"
+ "lang": "uz",
+ "orientation": "portrait",
+ "id": "./"
 }
