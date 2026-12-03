@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a3a27">
+<title>Chorvam: demo uchun ariza</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon-v2.png">
+<link rel="stylesheet" href="../fonts/onest.css">
+<style>
+:root{--ink:#10231a;--mut:#5b6b62;--g:#0b6b45;--gd:#0a3a27;--gl:#e6f2ea;--line:#d3dbd6;--err:#c8432f}
+*{box-sizing:border-box}
+html,body{margin:0;background:#f4f6f4;color:var(--ink);font:16px/1.5 Onest,system-ui,-apple-system,sans-serif}
+.hd{background:var(--gd);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px 64px}
+.wrap{max-width:520px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.brand img{width:40px;height:40px;border-radius:10px}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.015em;margin:26px 0 8px}
+.hd p{color:#c9e2d4;margin:0}
+.card{background:#fff;border-radius:20px;padding:22px 20px;margin:-40px auto 24px;max-width:520px;box-shadow:0 6px 24px rgba(10,58,39,.08)}
+.main{padding:0 16px calc(env(safe-area-inset-bottom,0px) + 24px)}
+label{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
+label:first-of-type{margin-top:0}
+input{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px var(--gl)}
+input.bad{border-color:var(--err)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row label{margin-top:16px}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.msg{font-size:14px;color:var(--err);margin-top:12px;min-height:1px}
+button{width:100%;margin-top:20px;font:inherit;font-weight:700;font-size:17px;padding:15px;border:0;border-radius:14px;background:var(--g);color:#fff;cursor:pointer}
+button:disabled{opacity:.6}
+.hp{position:absolute;left:-9999px}
+.ok{text-align:center;padding:12px 4px}
+.ok .tick{width:64px;height:64px;border-radius:50%;background:var(--gl);display:grid;place-items:center;margin:0 auto 14px}
+.ok h2{margin:0 0 8px;font-size:22px}
+.ok p{color:var(--mut);margin:0}
+.ct{font-size:14px;color:var(--mut);text-align:center;margin-top:8px}
+.ct a{color:var(--g);font-weight:600;text-decoration:none}
+@media(max-width:380px){.row{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <div class="brand"><img src="../icon-192.png" alt="">Chorvam IT Solution</div>
+  <h1>Demo uchun ariza</h1>
+  <p>Ma'lumotlaringizni qoldiring. Biz siz bilan bog'lanib, fermangiz uchun demoni ko'rsatib beramiz.</p>
+</div></header>
+
+<main class="main">
+<div class="card" id="card">
+<form id="f" novalidate>
+  <label for="company">Korxona nomi</label>
+  <input id="company" name="Korxona" autocomplete="organization" required placeholder="Masalan: Pure Milky">
+  <div class="row">
+    <div><label for="first">Ism</label><input id="first" name="Ism" autocomplete="given-name" required></div>
+    <div><label for="last">Familiya</label><input id="last" name="Familiya" autocomplete="family-name" required></div>
+  </div>
+  <label for="role">Lavozimingiz</label>
+  <input id="role" name="Lavozim" autocomplete="organization-title" required placeholder="Masalan: bosh zootexnik">
+  <label for="phone">Telefon raqami</label>
+  <input id="phone" name="Telefon" type="tel" inputmode="tel" autocomplete="tel" required value="+998 ">
+  <div class="hint">Masalan: +998 90 123 45 67</div>
+  <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="msg" id="msg" role="alert"></div>
+  <button id="btn" type="submit">Ariza yuborish</button>
+</form>
+</div>
+<div class="ct">Savollar bo'lsa: <a href="tel:+998908800947">+998 90 880 09 47</a> · <a href="https://t.me/lazizrakhmat">@lazizrakhmat</a></div>
+</main>
+
+<script>
+{
+const ENDPOINT='https://formsubmit.co/ajax/lazizrakhmat@gmail.com';
+const f=document.getElementById('f'),btn=document.getElementById('btn'),msg=document.getElementById('msg'),ph=document.getElementById('phone');
+ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(!d.startsWith('998'))d='998'+d;d=d.slice(0,12);const p=[d.slice(0,3),d.slice(3,5),d.slice(5,8),d.slice(8,10),d.slice(10,12)].filter(Boolean);ph.value='+'+p.join(' ')});
+f.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>i.classList.remove('bad')));
+f.addEventListener('submit',async e=>{
+  e.preventDefault();msg.textContent='';
+  let bad=false;
+  f.querySelectorAll('input[required]').forEach(i=>{const v=i.value.trim();const no=i===ph?v.replace(/\D/g,'').length<12:v.length<2;i.classList.toggle('bad',no);if(no)bad=true});
+  if(bad){msg.textContent="Iltimos, barcha maydonlarni to'ldiring.";return}
+  btn.disabled=true;btn.textContent='Yuborilmoqda...';
+  const data=Object.fromEntries(new FormData(f).entries());
+  data._subject='Chorvam: demo uchun yangi ariza ('+data.Korxona+')';
+  data._template='table';data._captcha='false';
+  data.Vaqt=new Date().toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent'});
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);
+    document.getElementById('card').innerHTML='<div class="ok"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6b45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h2>Rahmat, ariza qabul qilindi</h2><p>Tez orada siz bilan bog\'lanamiz va demo vaqtini kelishib olamiz.</p></div>';
+  }catch(err){
+    btn.disabled=false;btn.textContent='Ariza yuborish';
+    msg.innerHTML="Yuborib bo'lmadi. Iltimos, qayta urinib ko'ring yoki to'g'ridan-to'g'ri yozing: <a href=\"https://t.me/lazizrakhmat\">@lazizrakhmat</a>";
+  }
+});
+}
+</script>
+</body>
+</html>
