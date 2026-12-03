@@ -37,6 +37,8 @@ button:disabled{opacity:.6}
 .ok .tick{width:64px;height:64px;border-radius:50%;background:var(--gl);display:grid;place-items:center;margin:0 auto 14px}
 .ok h2{margin:0 0 8px;font-size:22px}
 .ok p{color:var(--mut);margin:0}
+.demo{display:flex;align-items:center;justify-content:center;gap:10px;max-width:520px;margin:0 auto 16px;padding:15px;border:2px solid var(--g);border-radius:14px;color:var(--g);font-weight:700;font-size:17px;text-decoration:none;background:#fff}
+.demo svg{width:20px;height:20px}
 .ct{font-size:14px;color:var(--mut);text-align:center;margin-top:8px}
 .ct a{color:var(--g);font-weight:600;text-decoration:none}
 @media(max-width:380px){.row{grid-template-columns:1fr;gap:0}}
@@ -68,6 +70,7 @@ button:disabled{opacity:.6}
   <button id="btn" type="submit">Ariza yuborish</button>
 </form>
 </div>
+<a class="demo" href="../demo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Demoni hozir ko'rish</a>
 <div class="ct">Savollar bo'lsa: <a href="tel:+998908800947">+998 90 880 09 47</a> · <a href="https://t.me/lazizrakhmat">@lazizrakhmat</a></div>
 </main>
 
@@ -91,7 +94,7 @@ f.addEventListener('submit',async e=>{
     const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||String(j.success)==='false')throw new Error(j.message||r.status);
-    document.getElementById('card').innerHTML='<div class="ok"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6b45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h2>Rahmat, ariza qabul qilindi</h2><p>Tez orada siz bilan bog\'lanamiz va demo vaqtini kelishib olamiz.</p></div>';
+    document.getElementById('card').innerHTML='<div class="ok"><div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0b6b45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h2>Rahmat, ariza qabul qilindi</h2><p>Tez orada siz bilan bog\'lanamiz va demo vaqtini kelishib olamiz.</p><p style="margin-top:14px"><a href="../demo/" style="color:#0b6b45;font-weight:700">Hozircha demoni o\'zingiz ko\'rib chiqing</a></p></div>';
   }catch(err){
     btn.disabled=false;btn.textContent='Ariza yuborish';
     msg.innerHTML="Yuborib bo'lmadi. Iltimos, qayta urinib ko'ring yoki to'g'ridan-to'g'ri yozing: <a href=\"https://t.me/lazizrakhmat\">@lazizrakhmat</a>";
